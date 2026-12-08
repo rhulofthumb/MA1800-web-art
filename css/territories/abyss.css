@@ -1,0 +1,607 @@
+/*
+ * 1. I kept the outer abyss station from scrolling because the feed has its own scroll
+ * container. The territory uses the visible viewport height and starts erasing at 27.5
+ * seconds in the ending.
+ */
+
+.exposure-site:has(> #abyss) {
+  overflow: hidden;
+}
+
+#abyss {
+  --erase: 27500ms;
+  --paper: #eeece4;
+  --ink: #171714;
+  display: block;
+  padding: 0;
+  height: min(var(--h), 100dvh);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+/*
+ * I kept the feed links underlined and used an inset keyboard outline so focus remains
+ * visible inside clipped areas.
+ */
+
+#abyss a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+#abyss a:hover {
+  text-decoration-thickness: 2px;
+}
+
+#abyss :is(a,input,.ab-scroll):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+/*
+ * I contained vertical scrolling inside the feed. Each leaf has at least one viewport of
+ * height, allowing the sequence to develop without moving the outer map.
+ */
+
+.ab-scroll {
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #777 #252525;
+}
+
+.ab-leaf {
+  position: relative;
+  min-height: 100dvh;
+  padding: clamp(20px, 4vw, 64px);
+  overflow: hidden;
+}
+
+/*
+ * 2. I used a ruled masthead and a large compressed headline for the editorial opening.
+ * The flexible layout spreads the opening elements through its viewport and leaves space
+ * below for navigation.
+ */
+
+.ab-mast {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border-top: 4px solid;
+  padding-top: 8px;
+  font: 500 12px/145% var(--font-mono);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.ab-opening {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: max(56px, calc(env(safe-area-inset-bottom) + 44px));
+}
+
+.ab-title {
+  font-size: clamp(44px, 12vw, 208px);
+  font-weight: 900;
+  font-stretch: 88%;
+  letter-spacing: -8px;
+  line-height: 84%;
+  overflow-wrap: anywhere;
+}
+
+.ab-title span {
+  display: block;
+  font-size: 73%;
+  letter-spacing: -4px;
+  word-spacing: 8px;
+  margin-top: 16px;
+}
+
+/*
+ * I divided the lead stories into three columns and separated them with rules. Their
+ * shared kicker and serif heading treatment make unrelated updates read as neighbouring
+ * news items.
+ */
+
+.ab-lead {
+  display: grid;
+  grid-template-columns: 8fr 5fr 5fr;
+  gap: clamp(12px, 2vw, 32px);
+  border-top: 1px solid;
+  border-bottom: 1px solid;
+  padding: 16px 0;
+}
+
+.ab-lead article + article {
+  border-left: 1px solid #929087;
+  padding-left: 16px;
+}
+
+.ab-kicker {
+  font: 12px/140% var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ab-lead h3 {
+  font: 700 clamp(24px, 4vw, 64px)/97% var(--font-serif);
+  letter-spacing: -2px;
+  margin: 8px 0 8px !important;
+}
+
+.ab-lead p {
+  max-width: 42ch;
+  font: clamp(16px, 1vw, 20px)/150% var(--font-serif);
+}
+
+/*
+ * I placed the sponsored and recommended links in two columns. The scroll cue spans both
+ * columns as a stronger invitation to continue.
+ */
+
+.ab-opening-foot {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0, 1fr));
+  gap: 12px 16px;
+  font: 12px/150% var(--font-mono);
+}
+
+.ab-opening-foot > a:nth-child(2) {
+  text-align: right;
+}
+
+.ab-scroll-cue {
+  grid-column: 1/-1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 700 clamp(16px, 2vw, 28px)/120% var(--font-mono);
+  letter-spacing: 2px;
+}
+
+.ab-scroll-cue > span {
+  font-size: 135%;
+  line-height: 1;
+}
+
+/*
+ * On shorter screens I reduced opening gaps and story padding. These adjustments leave
+ * more room for the headline and the scroll cue in the first view.
+ */
+
+@media (max-height: 700px) {
+  .ab-opening {
+    gap: 12px;
+    padding-top: clamp(12px, 2vh, 24px);
+  }
+
+  .ab-opening .ab-lead {
+    padding-block: 8px;
+  }
+
+  .ab-opening .ab-lead h3 {
+    margin-block: 4px 4px !important;
+  }
+}
+
+/*
+ * 3. I kept the equivalence leaf in a flexible column with a two-column card grid. Its
+ * links lose their usual underline until interaction so they share the same initial weight
+ * as the surrounding statements.
+ */
+
+.ab-equivalence {
+  background: #d7d5cc;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ab-pairs {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0, 1fr));
+  gap: clamp(8px, 1vw, 12px);
+}
+
+.ab-pairs a {
+  text-decoration: none !important;
+}
+
+.ab-pairs a:hover, .ab-pairs a:focus-visible {
+  text-decoration: underline !important;
+}
+
+/*
+ * 4. I extended the saturation leaf beyond one viewport and stacked its repeated bands
+ * closely. The lines remain unwrapped and are cropped by the leaf, increasing the sense of
+ * excess.
+ */
+
+.ab-saturation {
+  background: #eeece4;
+  padding: 1vw 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  min-height: 155dvh;
+  gap: 0;
+}
+
+.ab-band {
+  white-space: nowrap;
+  font-size: clamp(44px, 8vw, 144px);
+  font-weight: 900;
+  letter-spacing: -8px;
+  line-height: 87%;
+  border-bottom: 1px solid;
+  margin-left: var(--shift, 0) !important;
+}
+
+/*
+ * I interrupt the repeated sans type with occasional italic serif lines and inverted
+ * colours. This changes the visual texture without changing the repeated structure.
+ */
+
+.ab-band:nth-child(3n) {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(32px, 7vw, 120px);
+}
+
+.ab-band:nth-child(4n) {
+  background: #171714;
+  color: #eeece4;
+}
+
+/*
+ * 5. I gave fragmentation another tall leaf and spread the lines through it. Periodic
+ * changes in opacity and size break the rhythm as the wording loses its letters.
+ */
+
+.ab-fragment {
+  display: grid;
+  align-content: space-evenly;
+  min-height: 150dvh;
+  padding: 0;
+  background: #c1c0b9;
+}
+
+.ab-line {
+  padding: 2px 4vw;
+  overflow-wrap: anywhere;
+  font: 700 clamp(20px, 4vw, 72px)/93% var(--font-mono);
+  letter-spacing: -4px;
+}
+
+.ab-line:nth-child(4n) {
+  opacity: 48%;
+}
+
+.ab-line:nth-child(5n) {
+  font-size: clamp(12px, 2vw, 40px);
+  letter-spacing: 1px;
+}
+
+.ab-line:nth-child(n+18) {
+  font-weight: 400;
+}
+
+/*
+ * 6. I shifted to black for absence and placed the request area towards the bottom.
+ * Safe-area padding leaves room for the controls near a device edge.
+ */
+
+.ab-absence {
+  background: #000;
+  color: #b7b7b7;
+  min-height: 125dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding-bottom: max(80px,env(safe-area-inset-bottom));
+  gap: 24px;
+}
+
+/*
+ * I split the request into an answer area and a control row. All possible answers occupy
+ * the same grid cell and start hidden, allowing the checked-state rules to choose one.
+ */
+
+.ab-request {
+  min-height: 50dvh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 16px;
+}
+
+.ab-answer {
+  display: grid;
+  place-items: center;
+  min-height: 208px;
+  position: relative;
+  text-align: center;
+}
+
+.ab-answer > * {
+  grid-area: 1/1;
+  display: none;
+  width: 100%;
+}
+
+/*
+ * I gave the last response a serif statement and a smaller mono question. The MORE labels
+ * fill their row and provide hover and keyboard feedback through their contained inputs.
+ */
+
+.ab-answer .ab-last p {
+  font: 400 clamp(28px, 4vw, 64px)/115% var(--font-serif);
+  color: #dedede;
+}
+
+.ab-answer .ab-last small {
+  display: block;
+  margin-top: 24px;
+  font: 12px var(--font-mono);
+  color: #999;
+}
+
+.ab-more {
+  grid-area: 2/1;
+  position: relative;
+  display: none;
+  min-height: 60px;
+  padding: 16px;
+  border-block: 1px solid #4d4d4d;
+  text-align: center;
+  font: 12px/150% var(--font-mono);
+  letter-spacing: 2px;
+  cursor: pointer;
+}
+
+.ab-more:hover, .ab-more:has(input:focus-visible) {
+  background: #171717;
+  outline: 1px solid #aaa;
+}
+
+/*
+ * I check the request radios in order. The opening response and first control appear
+ * before any request; each checked radio then reveals the next response and control, until
+ * only the last answer remains.
+ */
+
+.ab-request:not(:has(#ex-abyss:checked)) :is(.ab-blank, .ab-more-1),
+.ab-request:has(#ex-abyss:checked):not(:has(#ab-more-2:checked)) :is(.ab-return, .ab-more-2),
+.ab-request:has(#ab-more-2:checked):not(:has(#ab-more-3:checked)) :is(.ab-still, .ab-more-3),
+.ab-request:has(#ab-more-3:checked) .ab-last {
+  display: block;
+}
+
+/*
+ * I kept the exit links as a wrapping row below the request sequence. They remain
+ * available after the final response.
+ */
+
+.ab-exits {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  font: 12px/150% var(--font-mono);
+  color: #a4a4a4;
+}
+
+/*
+ * On narrow screens I put the first lead story across both columns and move its dividing
+ * rule underneath. I also reduce the opening title so it fits the smaller width.
+ */
+
+@media (max-width: 652px) {
+  .ab-lead {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ab-lead article:first-child {
+    grid-column: 1/-1;
+    border-bottom: 1px solid #929087;
+    padding-bottom: 12px;
+  }
+
+  .ab-lead article:nth-child(2) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .ab-title {
+    font-size: clamp(40px, 14vw, 88px);
+  }
+}
+
+/*
+ * 7. I gave the opening subtitle its own serif treatment and built the information leaf as
+ * a two-column list. Shared borders and heading sizes keep its very different updates
+ * visually comparable.
+ */
+
+.ab-subtitle {
+  font: clamp(16px, 2vw, 24px)/120% var(--font-serif);
+}
+
+.ab-information {
+  display: grid;
+  align-content: center;
+}
+
+.ab-information-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0, 1fr));
+  border-top: 1px solid;
+}
+
+.ab-information-grid article {
+  border-bottom: 1px solid;
+  padding: clamp(12px, 3vw, 40px) 12px;
+}
+
+.ab-information-grid article:nth-child(even) {
+  border-left: 1px solid;
+}
+
+.ab-information-grid h3 {
+  font: 650 clamp(20px, 4vw, 56px)/112% var(--font-serif);
+  letter-spacing: -1px;
+}
+
+.ab-information-grid .ab-kicker {
+  margin-top: 12px!important;
+}
+
+/*
+ * I gave every equivalence card the same dark field, padding and NEXT label. A flexible
+ * column keeps the statement at the top and the repeated prompt below it.
+ */
+
+.ab-pairs > article {
+  background: var(--ink);
+  color: var(--paper);
+  border: 0;
+  white-space: normal;
+  min-width: 0;
+  font: 700 clamp(20px, 4vw, 52px)/113% var(--font-sans);
+  letter-spacing: -1px;
+  padding: clamp(12px, 2vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ab-pairs small {
+  font: 12px/140% var(--font-mono);
+  letter-spacing: 1px;
+}
+
+.ab-keep {
+  padding: 16px 4vw;
+  font: 12px/150% var(--font-mono);
+}
+
+/*
+ * 8. I split the noise leaf into a static text-symbol block and a taller television-static
+ * background. Both remain in the feed's normal flow. A gradient darkens the photograph
+ * towards the bottom, carrying the feed into absence.
+ */
+
+.ab-noise {
+  display: flex;
+  flex-direction: column;
+  min-height: 170dvh;
+  padding: 0;
+  background: #000;
+}
+
+.ab-symbols {
+  overflow: hidden;
+  white-space: nowrap;
+  font: 700 clamp(8px, 1vw, 20px)/1 var(--font-mono);
+  color: #d2d2d2;
+  background: #111;
+  padding: 2vw;
+}
+
+.ab-static {
+  flex: 1;
+  min-height: 115dvh;
+  background: linear-gradient(to bottom, transparent 0%, #0004 25%, #000b 56%, #000 90%), url("../../assets/abyss-tv-static.jpg") center / cover no-repeat #000;
+}
+
+/*
+ * I shared the serif response style across the early absence messages. The narrow-screen
+ * adjustments below reduce the card text and refine the opening gap.
+ */
+
+.ab-answer > p {
+  font: 400 clamp(24px, 4vw, 56px)/115% var(--font-serif);
+  color: #dedede;
+}
+
+@media(max-width:652px) {
+  .ab-opening {
+    gap: 16px;
+  }
+
+  .ab-pairs > article {
+    font-size: clamp(16px, 5vw, 24px);
+  }
+}
+
+/*
+ * On wider but shorter screens I size the opening type against the available dynamic
+ * height as well as width. The shortest layout also tightens the footer and scroll cue.
+ */
+
+@media (min-width: 652px) and (max-height: 800px) {
+  .ab-opening {
+    gap: clamp(8px, 2dvh, 16px);
+    padding-top: min(4vw, 3dvh);
+  }
+
+  .ab-opening .ab-title {
+    font-size: clamp(40px,min(12vw, 18dvh), 208px);
+  }
+
+  .ab-opening .ab-lead {
+    padding-block: 8px;
+  }
+
+  .ab-opening .ab-lead h3 {
+    font-size: clamp(16px,min(4vw, 5dvh), 64px);
+    margin-block: 4px 4px !important;
+  }
+}
+
+@media (min-width: 652px) and (max-height: 452px) {
+  .ab-opening {
+    gap: 4px;
+  }
+
+  .ab-opening .ab-title {
+    font-size: clamp(40px, 16dvh, 96px);
+  }
+
+  .ab-opening-foot {
+    gap: 4px 16px;
+  }
+
+  .ab-scroll-cue {
+    padding-block: 4px;
+  }
+}
+
+/*
+ * I shifted selected saturation bands left by different amounts. The repeating offsets
+ * crop their beginnings and stop the repeated statements from lining up neatly.
+ */
+
+.ab-band:nth-of-type(5n + 2) {
+  --shift: -8vw;
+}
+
+.ab-band:nth-of-type(5n + 3) {
+  --shift: -12vw;
+}
+
+.ab-band:nth-of-type(5n + 4) {
+  --shift: -20vw;
+}
+
+.ab-band:nth-of-type(5n + 5) {
+  --shift: -28vw;
+}

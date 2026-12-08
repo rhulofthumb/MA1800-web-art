@@ -1,0 +1,1084 @@
+/*
+ * 1. I started the advertising territory with a dark canvas and no scene padding. Its
+ * --erase value starts the first territory's three-second fade at 18.5 seconds; the fade
+ * finishes at 21.5 seconds in the normal-motion ending.
+ */
+
+.advertising {
+  --erase: 18500ms;
+  color: #16160f;
+  padding: 0;
+  display: block;
+  background: #0c100e;
+}
+
+.advertising a {
+  text-decoration: none;
+}
+
+.advertising a:hover, .advertising a:focus-visible {
+  text-decoration: underline;
+}
+
+/*
+ * I placed the small corporate imprint over the composition on its own layer. The
+ * oversized rotated wall text sits behind the billboards and fills the remaining space.
+ */
+
+.ad-imprint {
+  position: absolute;
+  z-index: 4;
+  left: 3%;
+  bottom: 5%;
+  font: 600 12px/135% var(--font-mono);
+  background: #111;
+  color: #fff;
+  padding: 8px;
+}
+
+.ad-wall {
+  position: absolute;
+  inset: -6%;
+  font: 900 clamp(80px, 14vw, 256px)/76% var(--font-sans);
+  letter-spacing: -16px;
+  color: #53594a;
+  transform: rotate(-9deg);
+  overflow: hidden;
+}
+
+/*
+ * I used one shared construction for the billboards: an absolutely positioned flex
+ * container with a cropped image behind its text. The shadow and rotation make the adverts
+ * overlap like separate printed pieces.
+ */
+
+.ad-billboard {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2%;
+  overflow: hidden;
+  isolation: isolate;
+  box-shadow: 8px 12px #0007;
+}
+
+.ad-billboard img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/*
+ * I kept the labels in the mono font and used heavier, narrower display type for the
+ * demands. These shared rules let the four billboards have a similar commercial voice.
+ */
+
+.ad-billboard span, .ad-billboard small, .ad-command small, .ad-quiet small {
+  font: 600 12px/125% var(--font-mono);
+  letter-spacing: 0;
+}
+
+.ad-billboard strong {
+  font: 900 clamp(28px, 6vw, 112px)/88% var(--font-sans);
+  font-stretch: 86%;
+  letter-spacing: -4px;
+  word-spacing: 4px;
+}
+
+/*
+ * I placed RELEVANCE on the left and cropped its cans into the right side of the card. The
+ * text shadow repeats the chartreuse background to keep the headline readable over the
+ * photograph.
+ */
+
+.ad-relevance {
+  background: #d9ff00;
+  left: 3%;
+  top: 3%;
+  width: 49%;
+  height: 54%;
+  transform: rotate(-6deg);
+}
+
+.ad-relevance img {
+  left: 31%;
+  width: 69%;
+  object-position: 47% center;
+}
+
+.ad-relevance strong {
+  align-self: start;
+  text-shadow: 2px 2px #d9ff00;
+}
+
+/*
+ * I used a warmer palette and italic serif type for BELONG. The crop leaves room for the
+ * wording while keeping the bottle visible.
+ */
+
+.ad-belong {
+  background: #e8dac1;
+  right: 3%;
+  top: 2%;
+  width: 40%;
+  height: 46%;
+  transform: rotate(5deg);
+}
+
+.ad-belong img {
+  left: 24%;
+  width: 76%;
+  object-position: center 38%;
+  opacity: 94%;
+}
+
+.ad-belong strong {
+  font: italic 700 clamp(28px, 5vw, 92px)/92% var(--font-serif);
+  letter-spacing: -4px;
+  text-shadow: 1px 1px #eee3ce;
+}
+
+/*
+ * I gave TIME+ a blue field and tabular numerals so the impossible clock reads as a fixed
+ * digital display. SELF occupies the opposite side with a pink image treatment.
+ */
+
+.ad-time {
+  background: #2448ff;
+  color: #fff;
+  left: 0;
+  bottom: 5%;
+  width: 43%;
+  height: 41%;
+  transform: rotate(-4deg);
+}
+
+.ad-time strong {
+  font-size: clamp(44px, 10vw, 192px);
+  font-variant-numeric: tabular-nums;
+}
+
+.ad-self {
+  background: #ff65bc;
+  right: 0;
+  bottom: 4%;
+  width: 51%;
+  height: 48%;
+  transform: rotate(4deg);
+}
+
+.ad-self img {
+  left: 34%;
+  width: 66%;
+  object-position: 70% 32%;
+}
+
+.ad-self strong {
+  font-size: clamp(32px, 5vw, 88px);
+  text-shadow: 1px 1px #ff65bc;
+}
+
+/*
+ * 2. I kept the command and close control in the same two-column grid. The whole pop-up
+ * has one position and rotation, so its close control remains attached when the pop-up
+ * animates.
+ */
+
+.ad-popup {
+  position: absolute;
+  z-index: 5;
+  top: 40%;
+  left: 8%;
+  width: 84%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(76px, 18vw, 220px);
+  transform: rotate(-7deg);
+  background: #ed3926;
+  color: #fff;
+  box-shadow: 8px 8px #0008;
+}
+
+/*
+ * I scaled the command within fixed limits and allowed its smaller line to wrap. The
+ * NOTHING advert uses a separate dark card, with the supporting line placed underneath its
+ * title.
+ */
+
+.ad-command {
+  display: block;
+  padding: 20px 12px 20px 20px;
+  min-width: 0;
+  font: 900 clamp(28px, 9vw, 160px)/85% var(--font-sans);
+  font-stretch: 86%;
+  letter-spacing: -4px;
+  word-spacing: 8px;
+}
+
+.ad-command small {
+  white-space: normal;
+  letter-spacing: 0;
+}
+
+.ad-command small, .ad-quiet small {
+  display: block;
+  margin-top: 8px;
+}
+
+.ad-quiet {
+  position: absolute;
+  z-index: 3;
+  bottom: 9%;
+  left: 35%;
+  width: 29%;
+  padding: 2%;
+  background: #080808;
+  color: #e4e1d9;
+  border: 1px solid #777;
+  transform: rotate(8deg);
+  font: 400 clamp(12px, 2vw, 48px)/1 var(--font-sans);
+  box-shadow: 4px 8px #0008;
+}
+
+/*
+ * 3. I shared the full-size photograph layout between the fragrance and identity scenes.
+ * Each crop uses its own object-position so the relevant part of the source image stays
+ * visible.
+ */
+
+.ad-fragrance, .ad-identity {
+  background: #e8dac1;
+}
+
+.ad-fragrance > img, .ad-identity > img {
+  position: absolute;
+  width: 66%;
+  height: 100%;
+  right: 0;
+  object-fit: cover;
+}
+
+.ad-fragrance > img {
+  object-position: center 35%;
+}
+
+.ad-identity > img {
+  object-position: 77% 25%;
+}
+
+/*
+ * I placed the campaign heading over the image and treated the trademark separately. The
+ * smaller fragrance wording and lower call to action use the serif font to continue the
+ * perfume advert language.
+ */
+
+.ad-fragrance h2, .ad-identity h2 {
+  position: absolute;
+  left: 4%;
+  top: 8%;
+  font: 600 clamp(48px, 12vw, 216px)/86% var(--font-serif);
+  letter-spacing: -12px;
+}
+
+.ad-fragrance h2 sup {
+  font: 12px var(--font-sans);
+  letter-spacing: 0;
+  vertical-align: top;
+}
+
+.ad-eau {
+  position: absolute;
+  left: 5%;
+  top: 26%;
+  font: italic clamp(16px, 3vw, 48px) var(--font-serif);
+}
+
+.ad-wanted {
+  position: absolute;
+  left: 5%;
+  bottom: 17%;
+  width: 55%;
+  font: italic 500 clamp(36px, 7vw, 120px)/96% var(--font-serif);
+  letter-spacing: -4px;
+}
+
+.ad-wanted small {
+  display: block;
+  margin-top: 16px;
+  max-width: 25ch;
+  font: 400 clamp(12px, 1vw, 20px)/130% var(--font-sans);
+  letter-spacing: 0;
+}
+
+/*
+ * I positioned the personalisation link and acceptance seal as separate overlays. The
+ * circular seal centres its promise and condition inside the same shape.
+ */
+
+.ad-personal {
+  position: absolute;
+  right: 3%;
+  bottom: 7%;
+  background: #e8dac1;
+  padding: 8px;
+  font: bold 12px var(--font-mono);
+}
+
+.ad-seal {
+  position: absolute;
+  top: 37%;
+  right: 5%;
+  background: #272019;
+  color: #f5e8cb;
+  border-radius: 50%;
+  width: clamp(96px, 13vw, 180px);
+  aspect-ratio: 1;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  font: bold clamp(12px, 2vw, 24px)/110% var(--font-sans);
+  transform: rotate(12deg);
+}
+
+.ad-seal small {
+  font: 12px var(--font-mono);
+  margin-top: 8px;
+}
+
+/*
+ * 4. I switched the identity scene to pink and heavy compressed type. The upgrade label,
+ * prediction and terms sit at different heights so the small print remains part of the
+ * campaign.
+ */
+
+.ad-identity {
+  background: #ff65bc;
+}
+
+.ad-identity h2 {
+  font: 900 clamp(60px, 14vw, 256px)/79% var(--font-sans);
+  font-stretch: 88%;
+  letter-spacing: -12px;
+  text-shadow: 2px 2px #ff65bc;
+}
+
+.ad-upgrade {
+  position: absolute;
+  bottom: 22%;
+  left: 4%;
+  background: #171117;
+  color: #ff65bc;
+  padding: 16px;
+  transform: rotate(-4deg);
+  font: 900 clamp(24px, 5vw, 96px)/95% var(--font-sans);
+  font-stretch: 90%;
+  letter-spacing: -4px;
+  word-spacing: 4px;
+}
+
+.ad-predicted {
+  position: absolute;
+  bottom: 13%;
+  left: 4%;
+  max-width: 40ch;
+  background: #ff65bc;
+  padding: 8px;
+  font: bold clamp(12px, 1vw, 16px) var(--font-mono);
+}
+
+.ad-terms {
+  position: absolute;
+  right: 4%;
+  bottom: 5%;
+  max-width: 48%;
+  padding: 4px;
+  background: #111;
+  color: #fff;
+  font: 12px/130% var(--font-mono);
+}
+
+/*
+ * 5. I built the clock face as an oval grid and centred the large 25:00 link inside it.
+ * Tabular numerals hold the digits evenly, while the supporting labels frame the
+ * impossible offer.
+ */
+
+.ad-clock {
+  background: #2448ff;
+  color: #fff;
+}
+
+.ad-clock-face {
+  position: absolute;
+  inset: 7% 3% 24%;
+  display: grid;
+  align-content: center;
+  text-align: center;
+  border: 1px solid #ffffff77;
+  border-radius: 50%;
+}
+
+.ad-clock-face span {
+  font: bold clamp(12px, 2vw, 20px) var(--font-mono);
+}
+
+.ad-clock-face a {
+  font: 900 clamp(68px, 21vw, 352px)/90% var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -20px;
+  padding-right: 24px;
+}
+
+/*
+ * I made the BUY TIME strip wider than the scene and rotated it across the lower part of
+ * the clock. It stays still; the repeated wording supplies the pressure here.
+ */
+
+.ad-ticker {
+  position: absolute;
+  left: -15%;
+  top: 74%;
+  width: 140%;
+  background: #fff;
+  color: #2448ff;
+  white-space: nowrap;
+  font: 900 clamp(24px, 4vw, 80px)/1 var(--font-sans);
+  word-spacing: 4px;
+  transform: rotate(-5deg);
+  overflow: hidden;
+}
+
+.ad-subscribe {
+  position: absolute;
+  left: 4%;
+  bottom: 12%;
+  font: bold clamp(16px, 2vw, 32px) var(--font-sans);
+}
+
+/*
+ * 6. I centred a single rejection stage inside the scene. Its articles all occupy the same
+ * space and start hidden, letting the shared checked-state rule in core.css choose the
+ * current stage.
+ */
+
+.ad-rejection {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding: clamp(16px, 4vw, 60px) clamp(16px, 6vw, 92px) 80px;
+  color: #e5e2d7;
+}
+
+.ad-reject-stage {
+  position: relative;
+  width: min(100%, 1052px);
+  height: min(80%, 672px);
+}
+
+.ad-reject {
+  position: absolute;
+  inset: 0;
+  display: none;
+  padding: clamp(20px, 4vw, 56px);
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/*
+ * I reused the mono labels and heavy headings across the rejection cards. The first card
+ * brings back the cans, while the later dark card leaves space for the silence offer.
+ */
+
+.ad-reject p, .ad-reject a {
+  font: bold clamp(12px, 2vw, 20px)/125% var(--font-mono);
+  max-width: 35ch;
+}
+
+.ad-reject h2 {
+  font: 900 clamp(36px, 8vw, 136px)/88% var(--font-sans);
+  font-stretch: 88%;
+  letter-spacing: -4px;
+}
+
+.ad-reject-one {
+  background: #d9ff00;
+  color: #181c00;
+  box-shadow: 12px 12px #5c6c00;
+}
+
+.ad-reject-one img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 51%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 47% center;
+  z-index: -1;
+}
+
+.ad-reject-one h2 {
+  text-shadow: 2px 2px #d9ff00;
+}
+
+.ad-reject-three {
+  background: #080808;
+  color: #eee;
+  border: 1px solid #777;
+}
+
+.ad-reject-three h2 {
+  font-weight: 400;
+}
+
+.ad-empty {
+  flex: 1;
+  min-height: 24px;
+  margin: 16px 0;
+  border: 1px solid #444;
+}
+
+.ad-reject .ad-fee {
+  font: 400 clamp(24px, 4vw, 64px)/1 var(--font-sans);
+}
+
+.ad-fee small {
+  font: 12px var(--font-mono);
+}
+
+.ad-reject-four {
+  background: #0c100e;
+  color: #ddd;
+  border: 1px solid #454c46;
+}
+
+.ad-reject-four h2 {
+  font: 400 clamp(32px, 6vw, 96px)/1 var(--font-sans);
+  letter-spacing: -4px;
+}
+
+/*
+ * I placed a visible close control over each rejection card. The transparent radio covers
+ * its label, while hover and focus outlines show where the action is.
+ */
+
+.ad-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border: 1px solid currentColor;
+  background: inherit;
+  font: 32px/1 var(--font-sans);
+}
+
+.ad-close:has(:focus-visible), .ad-close:hover {
+  outline: 4px solid currentColor;
+  outline-offset: 4px;
+}
+
+/*
+ * I kept the exit links outside the changing cards. Flex wrapping lets those links use
+ * another line when the available width is smaller.
+ */
+
+.ad-reject-links {
+  position: absolute;
+  bottom: 11%;
+  left: 7%;
+  right: 7%;
+  display: flex;
+  gap: 8px 24px;
+  flex-wrap: wrap;
+  font: 12px var(--font-mono);
+}
+
+/*
+ * On narrower screens I changed the billboard sizes and moved the lower overlays upwards.
+ * The full campaign images become shallower, and the rejection stage and links leave more
+ * room near the bottom.
+ */
+
+@media (max-width: 700px) {
+  .ad-imprint {
+    bottom: 13%;
+    max-width: 90%;
+  }
+
+  .ad-relevance {
+    height: 44%;
+    width: 58%;
+  }
+
+  .ad-belong {
+    width: 49%;
+    height: 38%;
+  }
+
+  .ad-popup {
+    top: 36%;
+    left: 3%;
+    width: 94%;
+  }
+
+  .ad-self {
+    height: 36%;
+    bottom: 22%;
+    width: 58%;
+  }
+
+  .ad-time {
+    bottom: 19%;
+    height: 35%;
+    width: 48%;
+  }
+
+  .ad-quiet {
+    bottom: 18%;
+    left: 37%;
+    width: 41%;
+  }
+
+  .ad-fragrance > img, .ad-identity > img {
+    width: 100%;
+    height: 65%;
+    top: 0;
+  }
+
+  .ad-fragrance h2, .ad-identity h2 {
+    top: 5%;
+  }
+
+  .ad-eau {
+    top: 15%;
+  }
+
+  .ad-wanted {
+    bottom: 24%;
+    width: 90%;
+  }
+
+  .ad-personal, .ad-terms {
+    bottom: 18%;
+  }
+
+  .ad-upgrade {
+    bottom: 31%;
+  }
+
+  .ad-predicted {
+    bottom: 24%;
+  }
+
+  .ad-clock-face {
+    bottom: 34%;
+  }
+
+  .ad-ticker {
+    top: 65%;
+  }
+
+  .ad-subscribe {
+    bottom: 24%;
+  }
+
+  .ad-reject-stage {
+    height: 64%;
+    align-self: start;
+    margin-top: 5%;
+  }
+
+  .ad-reject-links {
+    bottom: 23%;
+  }
+
+  .ad-reject-one img {
+    width: 65%;
+    opacity: 80%;
+  }
+
+  /*
+   * These narrow-screen declarations set insert offsets and width, but the later base
+   * .ad-interrupt rule has equal specificity and overrides their top and width values.
+   * The effective top is 52% and the width is min(41%, 520px), including on narrow screens.
+   */
+
+  .ad-interrupt {
+    top: 36%;
+    width: 54%;
+  }
+
+  .interrupt-nothing {
+    top: 42%;
+  }
+
+  .ad-split a, .ad-multiply a {
+    font-size: clamp(16px, 4vw, 24px);
+  }
+}
+
+/*
+ * 7. I animate only the opening pop-up when this scene is targeted. Hover or focus within
+ * it pauses the motion so the command and close control can be selected more easily.
+ */
+
+.ad-collision:target .ad-popup {
+  animation: popup-demand 2800ms ease-in-out infinite alternate;
+}
+
+.ad-collision:target .ad-popup:is(:hover,:focus-within) {
+  animation-play-state: paused;
+}
+
+/*
+ * I held the original position briefly, then enlarged the pop-up to 104 percent and moved
+ * it upwards. Alternating the animation brings it back through the same movement. The
+ * shared sponsored-insert rules below set their rotated card layout and product palettes.
+ */
+
+@keyframes popup-demand {
+  0%, 18% {
+    scale: 100%;
+    translate: 0 0;
+  }
+
+  72%, 100% {
+    scale: 104%;
+    translate: 0 -4%;
+  }
+}
+
+.ad-interrupt {
+  position: absolute;
+  z-index: 3;
+  right: 4%;
+  top: 52%;
+  width: min(41%, 520px);
+  padding: clamp(12px, 2vw, 32px);
+  box-shadow: 8px 12px #0008;
+  transform: rotate(-7deg);
+}
+
+.ad-interrupt small, .ad-interrupt span {
+  display: block;
+  font: bold clamp(8px, 1vw, 16px)/120% var(--font-mono);
+}
+
+.ad-interrupt strong {
+  display: block;
+  margin: 16px 0;
+  font: 900 clamp(20px, 4vw, 76px)/90% var(--font-sans);
+  font-stretch: 88%;
+  letter-spacing: -2px;
+  word-spacing: 4px;
+}
+
+.interrupt-self {
+  background: #ed3926;
+  color: #fff;
+}
+
+.interrupt-relevance {
+  background: #d9ff00;
+  color: #181c00;
+}
+
+.interrupt-nothing {
+  background: #080808;
+  color: #eee;
+}
+
+/*
+ * 8. I removed the usual card padding for the multiplying adverts. The three-link split
+ * and eighteen-link grid can then fill the whole rejection stage.
+ */
+
+.ad-reject-two {
+  color: #fff;
+}
+
+.ad-reject-two, .ad-reject-many {
+  padding: 0;
+  background: #101010;
+  box-shadow: none;
+}
+
+.ad-split, .ad-multiply {
+  display: grid;
+  height: 100%;
+  gap: 4px;
+}
+
+/*
+ * The split uses two columns with its first advert spanning both. I varied the product
+ * colours across its links and kept the smaller sponsored label above the demand.
+ */
+
+.ad-split {
+  grid-template: 12fr 11fr / 1fr 1fr;
+}
+
+.ad-split a, .ad-multiply a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: none;
+  padding: 5%;
+  overflow-wrap: anywhere;
+  font: 900 clamp(16px, 4vw, 64px)/90% var(--font-sans);
+  letter-spacing: -2px;
+  background: #d9ff00;
+  color: #141700;
+}
+
+.ad-split a:first-child {
+  grid-column: span 2;
+  background: #ed3926;
+  color: #fff;
+}
+
+.ad-split a:nth-child(2) {
+  background: #ff65bc;
+  color: #221018;
+}
+
+.ad-split a:nth-child(3) {
+  background: #2448ff;
+  color: #fff;
+}
+
+.ad-split small {
+  font: bold 12px var(--font-mono);
+  letter-spacing: 0;
+  margin-bottom: 12px;
+}
+
+/*
+ * I arranged the eighteen adverts in six rows and three columns. The repeating nth-child
+ * colour pattern gives them variation without a separate class for every link.
+ */
+
+.ad-multiply {
+  grid-template: repeat(6, 1fr) / repeat(3, 1fr);
+}
+
+.ad-multiply a:nth-child(5n+2) {
+  background: #ed3926;
+  color: #fff;
+}
+
+.ad-multiply a:nth-child(5n+3) {
+  background: #2448ff;
+  color: #fff;
+}
+
+.ad-multiply a:nth-child(5n+4) {
+  background: #ff65bc;
+  color: #24101b;
+}
+
+.ad-multiply a:nth-child(5n+5) {
+  background: #e8dac1;
+  color: #171611;
+}
+
+/*
+ * I raised the close controls over the multiplying grids. They keep a dark background so
+ * the action remains visible against all the advert colours.
+ */
+
+.ad-reject-two .ad-close, .ad-reject-many .ad-close {
+  background: #111;
+  color: #fff;
+  z-index: 2;
+}
+
+/*
+ * 9. I centred the silence campaign in a near-black scene. The imprint and subscription
+ * price stay separate from the main wording, keeping the quiet space visible.
+ */
+
+.ad-silence {
+  background: #080808;
+  color: #e2e2e2;
+  text-align: center;
+  display: grid;
+  grid-template: 1fr / 1fr;
+  place-items: center;
+}
+
+.silence-imprint {
+  position: absolute;
+  top: 5%;
+  font: 12px var(--font-mono);
+  color: #999;
+}
+
+.silence-centre h2 {
+  font: 400 clamp(40px, 7vw, 112px)/1 var(--font-sans);
+  letter-spacing: -4px;
+}
+
+.silence-centre p {
+  color: #aaa;
+  margin-top: 16px;
+}
+
+.silence-price {
+  position: absolute;
+  bottom: 16%;
+  color: #aaa;
+  font-size: 12px;
+}
+
+.silence-price a:first-child {
+  font-size: 20px;
+  color: #eee;
+}
+
+.silence-price p {
+  margin: 8px 0 24px;
+}
+
+/*
+ * 10. I made the opening close control fill its grid column. Two pseudo-elements draw the
+ * X, and pointer-events lets interaction pass through the drawn shape to the input.
+ */
+
+.ad-primary-close {
+  position: relative;
+  inset: auto;
+  width: auto;
+  height: auto;
+  min-height: 76px;
+  z-index: 1;
+  background: #16160f;
+  color: #d9ff00;
+  border: 0;
+  border-left: 4px solid #fff;
+}
+
+.ad-primary-close span {
+  position: relative;
+  display: block;
+  width: clamp(48px, 10vw, 128px);
+  aspect-ratio: 1;
+  font-size: 0;
+  pointer-events: none;
+}
+
+.ad-primary-close span::before, .ad-primary-close span::after {
+  content: "";
+  position: absolute;
+  left: -8%;
+  top: 40%;
+  width: 116%;
+  height: 20%;
+  background: currentColor;
+  transform: rotate(45deg);
+}
+
+.ad-primary-close span::after {
+  transform: rotate(-45deg);
+}
+
+.ad-primary-close input {
+  z-index: 1;
+}
+
+/*
+ * I invert the close control colours on hover or keyboard focus. Its outline stays inside
+ * the control, avoiding another moving edge outside the pop-up.
+ */
+
+.ad-primary-close:hover, .ad-primary-close:has(:focus-visible) {
+  background: #d9ff00;
+  color: #16160f;
+  outline: 4px solid #fff;
+  outline-offset: -4px;
+}
+
+/*
+ * I hid the three replacement adverts until the opening radio is checked. Their shared
+ * rotated grid occupies the space left by the original demand.
+ */
+
+.ad-primary-split {
+  display: none;
+  position: absolute;
+  z-index: 3;
+  top: 39%;
+  left: 6%;
+  width: 88%;
+  grid-template-columns: repeat(3, 1fr);
+  transform: rotate(-7deg);
+}
+
+.ad-primary-split a {
+  padding: 28px 16px;
+  font: 900 clamp(16px, 4vw, 64px)/90% var(--font-sans);
+  background: #ff65bc;
+  color: #210c19;
+}
+
+.ad-primary-split a:nth-child(2) {
+  background: #2448ff;
+  color: white;
+}
+
+.ad-primary-split a:last-child {
+  background: #ed3926;
+  color: white;
+}
+
+/*
+ * These two rules perform the dismissal: I hide the original pop-up and reveal the
+ * replacement grid. The same checked radio is read by the treatment gate.
+ */
+
+.ad-collision:has(#ad-primary:checked) .ad-popup {
+  display: none;
+}
+
+.ad-collision:has(#ad-primary:checked) .ad-primary-split {
+  display: grid;
+}
+
+/*
+ * I gave the extra identity and silence lines their own spacing, keeping them subordinate
+ * to the main campaign statements.
+ */
+
+.ad-self-support {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.silence-centre .silence-support {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+/*
+ * On short screens I position the pop-up and replacement grid with dynamic viewport height
+ * units. I also scale the command against the available height.
+ */
+
+@media (max-height: 600px) {
+  .ad-popup, .ad-primary-split {
+    top: 30dvh;
+  }
+
+  .ad-command {
+    font-size: clamp(28px, 8dvh, 160px);
+  }
+}

@@ -1,0 +1,963 @@
+/*
+ * 1. I gave validation a shared dark palette, pink hearts and space for its labels and
+ * links. Its height can grow for open disclosures, and it begins erasing at 21.5 seconds
+ * in the ending.
+ */
+
+.validation {
+  --erase: 21500ms;
+  height: auto;
+  min-height: min(var(--h), 100dvh);
+  --heart: #ff174c;
+  --paper: #f2eee9;
+  --muted: #d5a8b4;
+  position: relative;
+  isolation: isolate;
+  padding: clamp(16px, 3vw, 48px);
+  padding-bottom: 72px;
+  color: var(--paper);
+  background: #10080c;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/*
+ * I kept links in the surrounding colour and added visible hover and keyboard focus
+ * states. The small labels and navigation share the mono font to connect the five
+ * compositions.
+ */
+
+.validation a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.validation a:hover, .validation a:focus-visible {
+  text-decoration: underline;
+}
+
+.validation :is(a,summary,input):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.v-mark, .v-foot, .v-links {
+  font: 500 12px/145% var(--font-mono);
+  letter-spacing: 0;
+}
+
+/*
+ * I fixed the scene mark near the top and placed the links near the bottom. The links can
+ * wrap, and their arrow comes from a pseudo-element instead of repeated markup.
+ */
+
+.validation .v-mark {
+  position: absolute;
+  z-index: 3;
+  top: 20px;
+  left: clamp(16px, 3vw, 48px);
+  color: var(--muted);
+}
+
+.validation .v-foot {
+  margin: 12px 0;
+  color: var(--muted);
+}
+
+.v-links {
+  position: absolute;
+  z-index: 4;
+  bottom: 44px;
+  left: clamp(16px, 3vw, 48px);
+  right: clamp(16px, 3vw, 48px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  color: var(--muted);
+}
+
+.v-links a::after {
+  content: ' ↗';
+}
+
+/*
+ * 2. I centred ZERO and placed its decorative heart field behind the content. The field
+ * ignores pointer events so it cannot cover the selectable number.
+ */
+
+.v-zero {
+  background: #080808;
+  align-items: center;
+  text-align: center;
+}
+
+:is(.v-zero-field, .v-sparks) {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/*
+ * Each decorative heart reads its position, size and delay from custom properties. The
+ * opening field converges on the centre, while the later spark fields pulse in place.
+ */
+
+:is(.v-zero-field, .v-sparks) span {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  font-size: var(--s);
+  color: var(--heart);
+  opacity: 22%;
+  animation: v-pulse 5000ms ease-in-out var(--delay) infinite alternate;
+}
+
+/*
+ * I calculated an angle and radius for each opening heart, then used cosine and sine to
+ * place it around the centre. Rounding keeps the positions on an even percentage grid, and
+ * the duration varies the convergence.
+ */
+
+.v-zero-field span {
+  animation: v-converge var(--duration) linear var(--delay) infinite;
+}
+
+/*
+ * I fade the hearts in as they move towards the centre, then reduce them to 12 percent
+ * scale and zero opacity. The separate pulse animation varies size and opacity without
+ * changing position.
+ */
+
+@keyframes v-converge {
+  0% {
+    opacity: 0%;
+    scale: 116%;
+  }
+
+  14% {
+    opacity: 46%;
+  }
+
+  76% {
+    opacity: 70%;
+  }
+
+  100% {
+    left: 50%;
+    top: 50%;
+    opacity: 0%;
+    scale: 12%;
+  }
+}
+
+@keyframes v-pulse {
+  from {
+    opacity: 12%;
+    scale: 84%;
+  }
+
+  to {
+    opacity: 72%;
+    scale: 116%;
+  }
+}
+
+/*
+ * I made the zero the dominant shape and kept the caption smaller underneath it. The dark
+ * shadow helps separate the number from the hearts behind it.
+ */
+
+.v-zero-number {
+  position: relative;
+  font: 900 clamp(208px, 62vh, 768px)/77% var(--font-sans);
+  letter-spacing: -20px;
+  padding-right: 24px;
+  text-shadow: 0 0 92px #080808;
+}
+
+.v-zero-caption {
+  font: 12px/150% var(--font-mono);
+  letter-spacing: 4px;
+  padding: 32px 8px 8px;
+}
+
+/*
+ * 3. I left room above the heart grid for its heading and introduction. The grid uses nine
+ * columns, with selected tile positions spanning two columns to interrupt the regular
+ * rhythm.
+ */
+
+.v-hearts h2 {
+  font: 560 clamp(32px, 5vw, 92px)/1 var(--font-sans);
+  letter-spacing: -4px;
+  margin: 32px 0 8px;
+}
+
+.v-hearts {
+  justify-content: flex-start;
+}
+
+.v-heart-grid {
+  display: grid;
+  grid-template-columns: repeat(9,minmax(0, 1fr));
+  gap: 4px;
+}
+
+.v-heart-tile {
+  min-width: 0;
+  min-height: clamp(68px, 10vh, 120px);
+  position: relative;
+  background: #1b0a12;
+  border: 1px solid #47202d;
+}
+
+.v-heart-tile:nth-child(5n+2), .v-heart-tile:nth-child(7n) {
+  grid-column: span 2;
+}
+
+.v-heart-tile:nth-child(3n) {
+  background: #260c16;
+}
+
+/*
+ * I made the summary fill its tile and centred the heart and number inside it. The
+ * nth-child rules vary a few sizes and colours while the construction stays the same.
+ */
+
+.v-heart-tile summary, .v-heart-link {
+  min-height: inherit;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  cursor: pointer;
+  color: var(--heart);
+}
+
+.v-heart-tile summary {
+  list-style: none;
+  position: absolute;
+  inset: 0;
+}
+
+.v-heart-tile summary > span:first-child, .v-heart-link > span {
+  font: 400 clamp(28px, 4vw, 76px)/1 var(--font-sans);
+  color: var(--heart);
+}
+
+.v-heart-tile:nth-child(4n) summary > span:first-child {
+  font-size: clamp(40px, 5vw, 88px);
+  color: #e42b5e;
+}
+
+.v-heart-tile:nth-child(5n+1) summary > span:first-child {
+  font-size: clamp(24px, 2vw, 44px);
+  color: #cc496c;
+}
+
+.v-tile-number {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  font: 12px var(--font-mono);
+  color: #c4879a;
+}
+
+/*
+ * When a heart opens, I widen its tile and hide the public heart symbol. The admission is
+ * centred in the expanded area, with pointer events passing through so the summary can
+ * still close it.
+ */
+
+.v-heart-tile[open] {
+  grid-column: span 3;
+  min-height: clamp(120px, 18vh, 212px);
+  background: #3b1021;
+  border-color: #b66d83;
+}
+
+.v-heart-tile[open] summary > span:first-child {
+  opacity: 0%;
+}
+
+.v-heart-tile[open] p {
+  padding: 20px 16px 24px;
+  min-height: clamp(120px, 18vh, 212px);
+  display: grid;
+  place-content: center;
+  text-align: center;
+  pointer-events: none;
+  font: 400 clamp(16px, 2vw, 24px)/135% var(--font-serif);
+  color: #f4d9e1;
+}
+
+.v-heart-link small {
+  font: 12px var(--font-mono);
+  color: var(--muted);
+}
+
+/*
+ * 4. I changed comparison to a pale background and laid the portraits out in four columns.
+ * Each image is cropped to the same frame, with its engagement count over the lower
+ * corner.
+ */
+
+.v-comparison {
+  background: #e4c3c9;
+  color: #200810;
+  --muted: #581c31;
+  justify-content: flex-start;
+}
+
+.v-portrait-grid {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 32px;
+}
+
+.v-portrait {
+  display: block;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #431325;
+}
+
+.v-portrait img {
+  width: 100%;
+  height: clamp(80px, 19vh, 220px);
+  object-fit: cover;
+  display: block;
+}
+
+.v-portrait-count {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  color: #fff;
+  background: #2c0717e6;
+  padding: 4px 8px;
+  font: 600 clamp(12px, 1vw, 16px)/115% var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.v-portrait-count span {
+  color: #ff6389;
+}
+
+/*
+ * I kept the summary as the native control and removed its default marker. Opening the
+ * details element dims the image, leaving the private thought visible over it.
+ */
+
+.v-portrait summary {
+  list-style: none;
+  cursor: pointer;
+  position: relative;
+}
+
+.v-portrait summary:focus-visible {
+  outline-offset: -4px;
+}
+
+:is(.v-heart-tile, .v-portrait) summary::-webkit-details-marker {
+  display: none;
+}
+
+.v-portrait[open] img {
+  opacity: 12%;
+}
+
+/*
+ * I overlaid the private text inside the portrait and kept it from intercepting pointer
+ * input. The text is hidden whenever its details element is closed.
+ */
+
+.v-portrait .v-private {
+  position: absolute;
+  inset: 0 0 24px;
+  pointer-events: none;
+  display: grid;
+  align-content: center;
+  gap: 12px;
+  padding: 8px;
+  color: #f4d9e1;
+  text-align: center;
+  font: 400 clamp(16px, 2vw, 20px)/130% var(--font-serif);
+}
+
+.v-private small {
+  font: 500 12px/125% var(--font-mono);
+  letter-spacing: 0;
+  color: #e0a1b5;
+}
+
+.v-portrait:not([open]) .v-private {
+  display: none;
+}
+
+/*
+ * I aligned the comparison statement with the visitor count beneath the portraits. The
+ * link keeps its own width while the heading can use the remaining space.
+ */
+
+.v-comparison-copy {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(8px, 2vw, 16px);
+  margin-top: 12px;
+}
+
+.v-comparison-copy h2 {
+  font: 900 clamp(24px, 4vw, 72px)/98% var(--font-sans);
+  font-stretch: 90%;
+  letter-spacing: -2px;
+  word-spacing: 2px;
+  max-width: 21ch;
+}
+
+.v-comparison-copy a {
+  flex-shrink: 0;
+  text-align: right;
+  font: 12px var(--font-mono);
+}
+
+.v-comparison-copy strong {
+  font: 900 clamp(48px, 8vw, 112px)/80% var(--font-sans);
+}
+
+/*
+ * 5. I stacked the count stages in one grid cell and hid them initially. The shared rule
+ * in core.css shows the unchecked first article or an unchecked article immediately after
+ * a checked one. Advancing the six radios in order reveals the seven count stages.
+ */
+
+.v-never {
+  background: #080808;
+  padding: 0 0 72px;
+}
+
+.v-sequence {
+  flex: 1;
+  min-height: min(82vh, 780px);
+  display: grid;
+}
+
+.v-level {
+  grid-area: 1/1;
+  min-height: min(82vh, 780px);
+  padding: 52px clamp(12px, 3vw, 48px) 20px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(8px, 1vh, 20px);
+  background: var(--bg, #10080c);
+  color: var(--fg, #f2eee9);
+}
+
+/*
+ * I assigned the later stages their own background and count-size variables. The colours
+ * intensify as the numbers rise, then return to black for the final stage.
+ */
+
+.v-level-1 {
+  --narrow-count: 52vw;
+  --bg: #250a15;
+  --count: 23vw;
+}
+
+.v-level-2 {
+  --narrow-count: 42vw;
+  --bg: #460b21;
+  --count: 24vw;
+}
+
+.v-level-3 {
+  --narrow-count: 34vw;
+  --bg: #830a32;
+  --count: 25vw;
+}
+
+.v-level-4 {
+  --narrow-count: 27vw;
+  --bg: #be073d;
+  --count: 25vw;
+}
+
+.v-level-5 {
+  --bg: #f4134d;
+  --fg: #19050d;
+  --count: 24vw;
+  --heart: #390414;
+}
+
+.v-level-6 {
+  --bg: #080808;
+  --count: 17vw;
+}
+
+/*
+ * I separated the technical assessment labels from the main count. The count stays on one
+ * line and uses the stage variable to fit within the available width and height.
+ */
+
+.v-assess,.v-unit,.v-insufficient {
+  font: 12px/140% var(--font-mono);
+  letter-spacing: 1px;
+}
+
+.perceived-worth {
+  font: 900 min(var(--count, 26vw), 37vh)/105% var(--font-sans);
+  letter-spacing: -1px;
+  padding-right: 1px;
+  white-space: nowrap;
+}
+
+/*
+ * I gave the selectable heart a positioned label with a generous minimum size. The input
+ * fills that area, while the visible heart grows slightly on hover and the label shows
+ * keyboard focus.
+ */
+
+.v-like {
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  min-width: 80px;
+  min-height: 80px;
+  padding: 8px;
+  color: var(--heart);
+}
+
+.v-like:has(input:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.v-like > span {
+  font: 400 clamp(56px, 10vh, 112px)/85% var(--font-sans);
+}
+
+.v-like:hover > span {
+  scale: 108%;
+}
+
+.v-like small {
+  font: 12px var(--font-mono);
+  margin-top: 8px;
+  color: var(--fg, #f2eee9);
+}
+
+/*
+ * I used the serif font for the personal response below the count. The threshold labels
+ * return to the mono font so the demand reads as a separate measurement.
+ */
+
+.v-message {
+  font: 400 clamp(20px, 3vw, 48px)/110% var(--font-serif);
+  max-width: 30ch;
+}
+
+.v-insufficient {
+  opacity: 85%;
+}
+
+.v-threshold {
+  width: min(94%, 544px);
+  text-align: left;
+  font: 12px/140% var(--font-mono);
+}
+
+.v-threshold > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: baseline;
+}
+
+.v-threshold strong {
+  font: bold clamp(16px, 2vw, 28px)/1 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * I restyled the native progress element as a thin bar. The browser-specific
+ * pseudo-elements keep its filled and unfilled parts consistent in engines that expose
+ * those controls.
+ */
+
+.v-threshold progress {
+  display: block;
+  width: 100%;
+  height: 4px;
+  margin: 8px 0;
+  appearance: none;
+  border: 0;
+  background: #ffffff40;
+  color: currentColor;
+}
+
+.v-threshold progress::-webkit-progress-bar {
+  background: #ffffff40;
+}
+
+.v-threshold progress::-webkit-progress-value {
+  background: currentColor;
+}
+
+.v-threshold progress::-moz-progress-bar {
+  background: currentColor;
+}
+
+.v-threshold p {
+  text-align: center;
+  opacity: 90%;
+}
+
+/*
+ * I darkened the progress track for the bright fifth stage, then muted the final demand
+ * and empty heart on the black last stage.
+ */
+
+.v-level-5 .v-threshold progress {
+  background: #19050d40;
+}
+
+.v-level-6 .v-insufficient {
+  color: #b98f9d;
+}
+
+.v-last-heart {
+  color: #b16e84;
+  font-size: 64px;
+}
+
+/*
+ * 6. I centred the final question with wider gaps and restrained type. The smaller
+ * follower count and heart frame the question without another numerical interaction.
+ */
+
+.v-unobserved {
+  background: #080808;
+  text-align: center;
+  align-items: center;
+}
+
+.v-unobserved-centre {
+  display: grid;
+  gap: 32px;
+}
+
+.v-unobserved-centre p, .v-unobserved-centre span {
+  font: 16px var(--font-mono);
+  color: #b16e84;
+}
+
+.v-unobserved-centre h2 {
+  font: 400 clamp(24px, 4vw, 72px)/110% var(--font-serif);
+  max-width: 23ch;
+  color: #e8dbe0;
+}
+
+/*
+ * On smaller screens I reduced the heart grid to four columns and the portraits to three.
+ * An open heart spans the full row, while an open portrait can use two columns for its
+ * private text.
+ */
+
+@media (max-width: 700px) {
+  .v-heart-grid {
+    grid-template-columns: repeat(4,minmax(0, 1fr));
+  }
+
+  .v-heart-tile {
+    min-height: 80px;
+  }
+
+  .v-heart-tile[open] {
+    grid-column: span 4;
+  }
+
+  .v-portrait-grid {
+    grid-template-columns: repeat(3,minmax(0, 1fr));
+  }
+
+  .v-portrait img {
+    height: 15vh;
+  }
+
+  .v-portrait[open] {
+    grid-column: span 2;
+  }
+
+  .v-portrait .v-private {
+    font-size: 16px;
+  }
+
+  .v-zero-number {
+    font-size: min(80vw, 62vh);
+  }
+
+  .perceived-worth {
+    font-size: min(var(--narrow-count, var(--count, 44vw)), 37vh);
+  }
+}
+
+/*
+ * I kept the zero free of link decoration and gave it a lighter hover colour. The
+ * validation mark also darkens when the sequence reaches its bright stage.
+ */
+
+.validation .v-zero-number:is(:hover,:focus-visible) {
+  text-decoration: none;
+}
+
+.v-zero-number:hover {
+  color: #ffb7ca;
+}
+
+.v-never:has(#v-step-5:checked):not(:has(#ex-validation:checked)) .v-mark {
+  color: #19050d;
+}
+
+/*
+ * For reduced motion I stop the decorative animations and bring the opening hearts into a
+ * still constellation. This avoids leaving their starting positions outside the visible
+ * scene.
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  .validation *, .validation *::before, .validation *::after {
+    animation: none !important;
+  }
+
+  .v-zero-field span {
+    left: calc(50% + (var(--x) - 50%) * 60 / 100);
+    top: calc(50% + (var(--y) - 50%) * 60 / 100);
+    opacity: 36%;
+  }
+}
+
+/*
+ * I let the heart and portrait navigation flow after their content. This keeps the links
+ * below disclosures when the grid becomes taller.
+ */
+
+.v-hearts .v-links, .v-comparison .v-links {
+  position: static;
+  margin-top: 16px;
+}
+
+/*
+ * 7. During the aerial ending I return validation to a fixed tile height. The heart and
+ * portrait grids use flexible rows and smaller disclosure text to keep their existing open
+ * states inside the map.
+ */
+
+body:has(#dose:checked) .validation {
+  height: var(--h);
+}
+
+body:has(#dose:checked) .v-heart-grid {
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: repeat(9,minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+body:has(#dose:checked) .v-heart-tile {
+  min-height: 0;
+  grid-column: span 1;
+}
+
+body:has(#dose:checked) .v-heart-tile[open] p {
+  min-height: 0;
+  height: 100%;
+  padding: 4px;
+  font-size: clamp(8px, 1vw, 12px);
+  overflow: hidden;
+}
+
+body:has(#dose:checked) .v-portrait-grid {
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: repeat(4,minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+}
+
+body:has(#dose:checked) .v-portrait {
+  grid-column: span 1;
+}
+
+body:has(#dose:checked) .v-portrait summary, body:has(#dose:checked) .v-portrait img {
+  height: 100%;
+}
+
+/*
+ * I hid the self-acknowledgement response initially. Checking the zero radio replaces its
+ * two opening lines with the response while leaving the number itself unchanged.
+ */
+
+.v-self-ack, .v-zero-response {
+  display: none;
+}
+
+.v-zero:has(#v-primary:checked) :is(.v-zero-caption, .v-zero-question) span:first-child {
+  display: none;
+}
+
+.v-zero:has(#v-primary:checked) :is(.v-self-ack, .v-zero-response) {
+  display: inline;
+}
+
+/*
+ * I gave the newer questions and supporting lines their own typography and spacing. The
+ * comparison caption is an overlay on the public image and disappears when the private
+ * thought opens.
+ */
+
+.v-zero-question {
+  font: 400 clamp(16px, 2vw, 24px)/120% var(--font-serif);
+  color: var(--muted);
+  margin-bottom: 16px !important;
+}
+
+.v-heart-subtitle {
+  color: var(--muted);
+  font: 400 clamp(16px, 2vw, 24px)/120% var(--font-serif);
+  margin-bottom: 12px !important;
+}
+
+.v-comparison-heading {
+  min-width: 0;
+}
+
+.v-comparison-heading p {
+  font: 400 clamp(12px, 2vw, 20px)/125% var(--font-serif);
+  margin-top: 8px;
+}
+
+.v-comparison-thought {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: 95%;
+  padding: 4px 4px;
+  color: #fff;
+  background: #2c0717e6;
+  font: 500 12px/125% var(--font-mono);
+}
+
+.v-portrait[open] .v-comparison-thought {
+  display: none;
+}
+
+.v-last-question {
+  font: 400 clamp(16px, 2vw, 36px)/110% var(--font-serif);
+}
+
+.v-unobserved-centre .v-unobserved-reassurance {
+  color: var(--muted);
+  font: 400 clamp(16px, 2vw, 20px)/130% var(--font-serif);
+  max-width: 32ch;
+  justify-self: center;
+}
+
+/*
+ * 8. I numbered the first twelve child positions with --slot, starting at zero. These
+ * values are reused inside each heart group, rather than adding a position class to every
+ * heart.
+ */
+
+:is(.v-zero-field, .v-sparks) :nth-child(1) {
+  --slot: 0;
+}
+
+:is(.v-zero-field, .v-sparks) :nth-child(2) {
+  --slot: 1;
+}
+
+:is(.v-zero-field, .v-sparks) :nth-child(3) {
+  --slot: 2;
+}
+
+:is(.v-zero-field, .v-sparks) :nth-child(4) {
+  --slot: 3;
+}
+
+:is(.v-zero-field, .v-sparks) :nth-child(5) {
+  --slot: 4;
+}
+
+:is(.v-zero-field, .v-sparks) :nth-child(6) {
+  --slot: 5;
+}
+
+:is(.v-zero-field, .v-sparks) :nth-child(7) {
+  --slot: 6;
+}
+
+:is(.v-zero-field, .v-sparks) :nth-child(8) {
+  --slot: 7;
+}
+
+:is(.v-zero-field, .v-sparks) :nth-child(9) {
+  --slot: 8;
+}
+
+:is(.v-zero-field, .v-sparks) :nth-child(10) {
+  --slot: 9;
+}
+
+:is(.v-zero-field, .v-sparks) :nth-child(11) {
+  --slot: 10;
+}
+
+:is(.v-zero-field, .v-sparks) :nth-child(12) {
+  --slot: 11;
+}
+
+/*
+ * The outer div uses its slot as --group. A span combines its inherited group with its own
+ * slot to produce --index, which supplies the repeating size and negative animation delay.
+ */
+
+:is(.v-zero-field, .v-sparks) > div {
+  --group: var(--slot);
+}
+
+:is(.v-zero-field, .v-sparks) span {
+  --index: calc(var(--group) * 12 + var(--slot));
+  --s: calc(16px + mod(var(--index) * 20, 44) * 1px);
+  --delay: calc(-400ms * mod(var(--index) * 8 + var(--group), 32));
+}
+
+.v-zero-field span {
+  --angle: calc(var(--group) * 30deg + round(nearest, var(--slot) * 30deg / 12, 2deg));
+  --radius: calc(60% + mod(var(--index) * 8 + var(--group) * 4, 24) * 1%);
+  --x: round(nearest, 50% + cos(var(--angle)) * var(--radius), 2%);
+  --y: round(nearest, 50% + sin(var(--angle)) * var(--radius), 2%);
+  --duration: calc(8000ms + mod(var(--index) * 4 + var(--group), 16) * 400ms);
+}
+
+/*
+ * For the later stages I used modulo arithmetic to spread hearts across the field.
+ * Multiplying the index and taking the remainder gives a repeatable layout without random
+ * values or a script.
+ */
+
+.v-sparks span {
+  --x: calc(mod(36 + var(--index) * 38 + var(--group) * 8, 100) * 1%);
+  --y: calc(mod(20 + var(--index) * 26 + var(--group) * 4, 100) * 1%);
+}

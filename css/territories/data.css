@@ -1,0 +1,879 @@
+/*
+ * 1. I let the vault wrapper remain visible while its inner container handles the scroll.
+ * The shared palette and scanner image are stored as local variables, and erasure begins
+ * at 30.5 seconds.
+ */
+
+.exposure-site:has(> #data-vault), #data-vault {
+  overflow: visible;
+}
+
+#data-vault {
+  --erase: 30500ms;
+  --dv-ink: #080d12;
+  --dv-paper: #e7e4da;
+  --dv-blue: #a3cee4;
+  --dv-dim: #87a4b5;
+  --dv-orange: #f07848;
+  --dv-reader: url("../../assets/barcode-scanner.png");
+  display: block;
+  padding: 0;
+  height: min(var(--h), 100dvh);
+  background: var(--dv-ink);
+  color: var(--dv-blue);
+  font-family: var(--font-sans);
+}
+
+/*
+ * I underlined the vault links and gave the scrolling area and controls visible keyboard
+ * outlines. This keeps the interaction readable within the industrial palette.
+ */
+
+#data-vault a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+#data-vault :is(a,summary,input,.dv-scroll):focus-visible, .commercial-worth:has(input:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/*
+ * I contained vertical touch scrolling inside the vault. Each chamber fills at least one
+ * dynamic viewport, with a flexible column layout and room for its masthead and footer.
+ */
+
+.dv-scroll {
+  touch-action: pan-y;
+  height: 100%;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #597484 #080d12;
+}
+
+.dv-chamber {
+  min-height: 100dvh;
+  padding: clamp(20px, 4vw, 64px);
+  padding-bottom: max(48px, 4vw);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(16px, 3vh, 32px);
+  position: relative;
+}
+
+/*
+ * I reused one ruled masthead for the chamber headers and footers. The final span aligns
+ * right, while the smaller kicker uses the same mono type.
+ */
+
+.dv-mast {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid currentColor;
+  padding-top: 12px;
+  font: 500 12px/145% var(--font-mono);
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 1;
+}
+
+.dv-mast span:last-child {
+  text-align: right;
+}
+
+.dv-kicker {
+  font: 500 12px/150% var(--font-mono);
+  letter-spacing: 1px;
+}
+
+/*
+ * 2. I clipped the register behind its total. The table cells use a six-column grid, and
+ * display: contents lets the table body and rows pass their layout through to the cells.
+ */
+
+.dv-inventory {
+  overflow: hidden;
+}
+
+.dv-register {
+  position: absolute;
+  inset: 12% 4% 10%;
+  display: grid;
+  grid-template-columns: repeat(6,minmax(0, 1fr));
+  align-content: space-between;
+  column-gap: 16px;
+  color: #6b8999;
+  font: clamp(8px, 1vw, 16px)/140% var(--font-mono);
+  opacity: 72%;
+}
+
+.dv-register :is(tbody, tr) {
+  display: contents;
+}
+
+/*
+ * I kept each record on one line with a small lower rule. Muted code labels and selected
+ * orange entries give the register variation without changing its structure.
+ */
+
+.dv-register td {
+  white-space: nowrap;
+  overflow: hidden;
+  border-bottom: 1px solid #273744;
+  padding: 4px 0;
+}
+
+.dv-register b {
+  font-weight: normal;
+  color: #a3cee4;
+}
+
+.dv-register .flagged {
+  color: var(--dv-orange);
+}
+
+/*
+ * I placed the total on a solid panel with a broad matching shadow. This clears the
+ * surrounding register visually so the count and HUMAN ASSETS label stay dominant.
+ */
+
+.dv-total {
+  position: relative;
+  background: var(--dv-ink);
+  text-align: center;
+  padding: clamp(16px, 4vw, 64px) 0;
+  border-block: 1px solid #526f80;
+  box-shadow: 0 0 48px 32px var(--dv-ink);
+}
+
+.dv-total h2 {
+  font-size: clamp(40px, 13vw, 240px);
+  font-weight: 900;
+  font-stretch: 88%;
+  letter-spacing: -8px;
+  line-height: 90%;
+  white-space: nowrap;
+  margin: 20px 0!important;
+}
+
+.dv-total p {
+  font: 750 clamp(16px, 4vw, 64px)/108% var(--font-sans);
+  letter-spacing: 8px;
+}
+
+.dv-total small {
+  display: block;
+  font: 400 12px/150% var(--font-mono);
+  letter-spacing: 1px;
+  color: var(--dv-dim);
+}
+
+.dv-total small:last-child {
+  margin-top: 20px;
+}
+
+/*
+ * 3. I changed to a pale field for the machine-readable portrait. The two-column grid
+ * pairs the portrait with its explanation and scanner.
+ */
+
+.dv-machine {
+  background: var(--dv-paper);
+  color: #17252d;
+}
+
+.dv-machine-grid {
+  display: grid;
+  grid-template-columns: 4fr 3fr;
+  gap: 4vw;
+  align-items: center;
+}
+
+/*
+ * I drew the portrait frame with repeating grid lines, then cut the silhouette from a
+ * filled shape using clip-path. The code layers are clipped inside that silhouette.
+ */
+
+.dv-portrait {
+  height: min(64vh, 672px);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #667d88;
+  background: repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px), #667d8844 20%),repeating-linear-gradient(0deg,transparent 0 calc(20% - 1px), #667d8844 20%);
+}
+
+.dv-silhouette {
+  position: absolute;
+  inset: 3% 7% 3%;
+  background: #1b3444;
+  clip-path: polygon(39% 4%, 58% 4%, 69% 13%, 73% 30%, 70% 45%, 63% 55%, 63% 63%, 88% 73%, 98% 90%, 98% 100%, 2% 100%, 2% 90%, 12% 73%, 37% 63%, 37% 55%, 30% 45%, 27% 30%, 30% 13%);
+}
+
+/*
+ * I spread the code rows through the silhouette and added a fine striped background.
+ * Different colours and horizontal offsets break up the repeated text.
+ */
+
+.dv-codeface {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: space-between;
+  overflow: hidden;
+  font: clamp(8px, 1vw, 16px)/1 var(--font-mono);
+  color: #9db6c2;
+  background: repeating-linear-gradient(90deg,transparent 0 2px, #080d1244 2px 4px,transparent 4px 8px);
+}
+
+.dv-codeface span {
+  display: block;
+  white-space: nowrap;
+  transform: translateX(-16px);
+}
+
+.dv-codeface span:nth-child(3n) {
+  color: #e7e4da;
+  transform: translateX(-48px);
+}
+
+.dv-codeface span:nth-child(5n) {
+  color: #f07848;
+}
+
+/*
+ * I used pseudo-elements for the frame's crosshair and scan line without extra markup.
+ * The crosshair is drawn by ::before and the scan line by ::after; the small asset ID is
+ * positioned along the portrait's lower edge.
+ */
+
+.dv-portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,transparent calc(50% - 1px), #617481 50%,transparent calc(50% + 1px)),linear-gradient(0deg,transparent calc(50% - 1px), #617481 50%,transparent calc(50% + 1px));
+}
+
+.dv-portrait::after {
+  content: "";
+  position: absolute;
+  top: 36%;
+  left: 4%;
+  right: 4%;
+  border-top: 2px solid #b34825;
+  box-shadow: 0 2px 8px #b3482550;
+}
+
+.dv-portrait-id {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  font: 8px/130% var(--font-mono);
+  background: var(--dv-paper);
+  padding: 2px;
+}
+
+/*
+ * I kept the machine explanation in a grid with consistent gaps. The barcode is drawn from
+ * repeating vertical gradients, so it stays sharp as its dimensions change.
+ */
+
+.dv-machine-text {
+  display: grid;
+  gap: 20px;
+}
+
+.dv-machine-text h2 {
+  font: 900 clamp(32px, 5vw, 92px)/90% var(--font-sans);
+  font-stretch: 86%;
+  letter-spacing: -4px;
+  overflow-wrap: normal;
+}
+
+.dv-machine-text > p:not(.dv-kicker) {
+  font: clamp(16px, 2vw, 20px)/140% var(--font-mono);
+}
+
+.dv-barcode {
+  height: clamp(32px, 7vh, 80px);
+  background: repeating-linear-gradient(90deg,currentColor 0 1px,transparent 1px 4px,currentColor 4px 8px,transparent 8px 12px,currentColor 12px 16px,transparent 16px 20px);
+}
+
+/*
+ * 4. I gave prediction its own blue field and a large two-line title. Each projection is a
+ * grid row with the statement on the left and its probability on the right.
+ */
+
+.dv-predict {
+  background: #152b3d;
+  color: #c0dce9;
+}
+
+.dv-predict-title {
+  font: 900 clamp(32px, 7vw, 120px)/88% var(--font-sans);
+  font-stretch: 88%;
+  letter-spacing: -4px;
+}
+
+.dv-predict-title span {
+  display: block;
+  font-size: 65%;
+  color: #9ebccb;
+}
+
+.dv-projections {
+  border-top: 1px solid #7695a7;
+}
+
+.dv-projections a {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: clamp(8px, 2vw, 16px);
+  padding: 12px 8px;
+  border-bottom: 1px solid #7695a7;
+  font: 900 clamp(16px, 2vw, 32px)/120% var(--font-sans);
+  letter-spacing: -1px;
+  word-spacing: 1px;
+  text-decoration: none!important;
+}
+
+/*
+ * I placed a faint bar behind each prediction using --prob for its width. Hover and focus
+ * brighten the whole row, while tabular numerals keep the percentages evenly spaced.
+ */
+
+.dv-projections a::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--prob);
+  background: #a3cee414;
+  z-index: -1;
+}
+
+.dv-projections a:hover,.dv-projections a:focus-visible {
+  background: #304d60;
+}
+
+.dv-projections strong {
+  font-family: var(--font-mono);
+  font-size: 120%;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -1px;
+  white-space: nowrap;
+}
+
+.dv-projections strong small {
+  font-size: 65%;
+  letter-spacing: 0;
+}
+
+/*
+ * 5. I returned the valuation chamber to a dark field and centred the price and response.
+ * The price label is positioned so its contained radio can cover the visible action.
+ */
+
+.dv-market {
+  background: #080d12;
+  padding-bottom: max(80px, env(safe-area-inset-bottom));
+}
+
+.dv-valuation {
+  display: grid;
+  align-content: center;
+  text-align: center;
+  gap: 16px;
+  width: min(100%, 960px);
+  margin: auto;
+}
+
+.commercial-worth {
+  display: grid;
+  justify-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.commercial-worth span {
+  font: 900 clamp(88px, 20vw, 304px)/90% var(--font-sans);
+  letter-spacing: -24px;
+  padding-right: 16px;
+}
+
+/*
+ * I treated the inspection prompt as a smaller underlined label. Its hover and focus
+ * colour identifies the selectable price without changing the displayed amount.
+ */
+
+.commercial-worth small {
+  font: 12px/150% var(--font-mono);
+  letter-spacing: 2px;
+  border-bottom: 1px solid;
+  padding: 8px 0;
+}
+
+.commercial-worth:hover small,.commercial-worth:has(input:focus-visible) small {
+  color: #f07848;
+}
+
+/*
+ * I reserved height for the valuation response so selecting the price does not remove the
+ * response area. The unopened text starts visible and the completed response starts
+ * hidden.
+ */
+
+.dv-result {
+  min-height: clamp(80px, 14vh, 144px);
+  display: grid;
+  place-items: center;
+  border-block: 1px solid #344b5a;
+  padding: 20px 8px;
+}
+
+.dv-unopened {
+  color: var(--dv-dim);
+  font: 12px/170% var(--font-mono);
+  letter-spacing: 1px;
+}
+
+.dv-complete {
+  display: none;
+  color: var(--dv-paper);
+}
+
+.dv-complete p {
+  font: 12px/150% var(--font-mono);
+  color: var(--dv-orange);
+  letter-spacing: 2px;
+}
+
+/*
+ * When the price radio is checked, I replace the unopened text with the completed
+ * valuation. I hide the inspection prompt with visibility so its space stays in the
+ * layout.
+ */
+
+.dv-market:has(#ex-data:checked) .dv-unopened {
+  display: none;
+}
+
+.dv-market:has(#ex-data:checked) .dv-complete {
+  display: block;
+}
+
+.dv-market:has(#ex-data:checked) .commercial-worth small {
+  visibility: hidden;
+}
+
+/*
+ * I kept the territory exit links after the valuation and let them wrap. Their upper rule
+ * separates navigation from the completed record.
+ */
+
+.dv-exits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  color: var(--dv-dim);
+  font: 12px/150% var(--font-mono);
+  border-top: 1px solid #627584;
+  padding-top: 16px;
+}
+
+/*
+ * On narrow screens I reduce the register to three columns and stack the portrait above
+ * its text. I also tighten the prediction rows and scale the price for the available
+ * width.
+ */
+
+@media (max-width:652px) {
+  .dv-register {
+    grid-template-columns: repeat(3,minmax(0, 1fr));
+  }
+
+  .dv-machine-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .dv-portrait {
+    height: 44vh;
+    min-height: 220px;
+  }
+
+  .dv-machine-text {
+    gap: 12px;
+  }
+
+  .dv-projections a {
+    padding: 12px 2px;
+  }
+
+  .commercial-worth span {
+    font-size: clamp(72px, 23vw, 144px);
+  }
+}
+
+/*
+ * 6. I registered the fictional asset count as an integer so CSS can animate it in
+ * discrete steps. The padded counter style keeps the thousands and units groups at three
+ * digits.
+ */
+
+@property --dv-count {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 8492016;
+}
+
+@counter-style dv-three-digits {
+  system: extends decimal;
+  pad: 3 "0";
+}
+
+/*
+ * I use tabular numerals for the count and keep the generated version hidden initially.
+ * The syntax check below enables it when round() and mod() counter-reset expressions are
+ * accepted; that check does not independently test custom-property registration support.
+ */
+
+.dv-count {
+  font-variant-numeric: tabular-nums;
+}
+
+.dv-count-live {
+  display: none;
+}
+
+/*
+ * I animate the register from 8,492,016 to 9,999,999 with one step per second. Division,
+ * rounding and modulo split the value into millions, thousands and units for the generated
+ * comma-separated text.
+ */
+
+@supports (counter-reset: dv-test round(down, 10, 1)) and (counter-reset: dv-test mod(10, 3)) {
+  .dv-count {
+    animation: dv-register-growth 1507983000ms steps(1507983, end) forwards;
+    counter-reset: dv-million round(down, calc(var(--dv-count) / 1000000), 1)
+      dv-thousand mod(round(down, calc(var(--dv-count) / 1000), 1), 1000)
+      dv-unit mod(var(--dv-count), 1000);
+  }
+
+  /*
+   * I visually clip the original text count when the generated version is supported. The
+   * live pseudo-element prints the three counter groups, and reduced motion leaves the
+   * initial value still.
+   */
+
+  .dv-count-base {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .dv-count-live {
+    display: inline;
+  }
+
+  .dv-count-live::before {
+    content: counter(dv-million) "," counter(dv-thousand, dv-three-digits) "," counter(dv-unit, dv-three-digits);
+  }
+
+  @keyframes dv-register-growth {
+    from {
+      --dv-count: 8492016;
+    }
+
+    to {
+      --dv-count: 9999999;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dv-count {
+      animation: none;
+    }
+  }
+}
+
+/*
+ * 7. I placed the barcode link beside a parked scanner image. The link has its own caption
+ * and a hidden green scan layer that appears during hover, focus or activation.
+ */
+
+.dv-scan-unit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(60px, 8vw, 120px);
+  gap: 8px;
+  align-items: center;
+}
+
+#data-vault .dv-scan-target {
+  display: grid;
+  gap: 8px;
+  position: relative;
+  isolation: isolate;
+  text-decoration: none;
+}
+
+.dv-scan-target .dv-barcode {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #536a74;
+}
+
+.dv-scan-target .dv-barcode::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #4dff8d35;
+  border-block: 2px solid #61ff90;
+  opacity: 0%;
+  box-shadow: inset 0 0 20px #3bff80;
+  transition: opacity 100ms;
+}
+
+/*
+ * I kept the asset number and ready message in a wrapping caption. The parked scanner uses
+ * the same image variable that supplies the cursor on a fine pointer.
+ */
+
+.dv-scan-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 8px;
+  color: #38525e;
+  font: 500 12px/135% var(--font-mono);
+  letter-spacing: 0;
+}
+
+.dv-scan-caption span:last-child {
+  color: #286342;
+}
+
+.dv-scanner-park {
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--dv-reader) center/contain no-repeat;
+}
+
+/*
+ * I reveal the scan layer and change the caption colour on interaction. The focus outline
+ * remains visible, and the prediction chamber does not add a second outline after the
+ * fragment jump.
+ */
+
+.dv-scan-target:is(:hover,:focus-visible,:active) .dv-barcode::after {
+  opacity: 100%;
+}
+
+.dv-scan-target:is(:hover,:focus-visible,:active) .dv-scan-caption {
+  color: #146032;
+}
+
+.dv-scan-target:focus-visible {
+  outline: 2px solid #16783e!important;
+  outline-offset: 4px!important;
+}
+
+.dv-predict:focus {
+  outline: none;
+}
+
+/*
+ * For a fine pointer with hover, I request the scanner image as the cursor with a hotspot
+ * at (20, 32) and a crosshair fallback. The parked copy dims while the pointer is over the
+ * machine grid.
+ */
+
+@media (hover:hover) and (pointer:fine) {
+  .dv-machine-grid, #data-vault .dv-scan-target {
+    cursor: var(--dv-reader) 20 32, crosshair;
+  }
+
+  .dv-machine-grid:hover .dv-scanner-park {
+    opacity: 15%;
+  }
+}
+
+/*
+ * I allow smooth local scrolling when reduced motion is not requested. Targeting the
+ * inventory fragment resets that scroll behaviour to auto for its opening jump.
+ */
+
+@media (prefers-reduced-motion:no-preference) {
+  .dv-scroll {
+    scroll-behavior: smooth;
+  }
+}
+
+#data-vault:has(#data:target) .dv-scroll {
+  scroll-behavior: auto;
+}
+
+/*
+ * 8. I registered a second integer for the changing portrait codes. Separate padded
+ * counter styles keep the asset ID, six-digit codes and four-digit fields at consistent
+ * widths.
+ */
+
+@property --dv-face-tick {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@counter-style dv-face-eight {
+  system: extends decimal;
+  pad: 8 "0";
+}
+
+@counter-style dv-face-six {
+  system: extends decimal;
+  pad: 6 "0";
+}
+
+@counter-style dv-face-four {
+  system: extends decimal;
+  pad: 4 "0";
+}
+
+/*
+ * I supplied a static code string first. Browsers that support the calculations and allow
+ * motion replace it with generated counters in the rules below.
+ */
+
+.dv-codeface > span::before {
+  content: "00849126  101101  CMP  0941  RTN  0982  ACK  110010  00849126  101101  CMP  0941  RTN  0982  A";
+}
+
+/*
+ * I advance a tick value in steps and derive the code fields from it. Modulo keeps the
+ * generated fields inside their required digit ranges, without reading or collecting any
+ * visitor information.
+ */
+
+@supports (counter-reset: dv-test mod(10, 3)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .dv-codeface > span {
+      animation: dv-face-process 150000000ms steps(600000,end) infinite;
+      animation-delay: -120ms;
+      counter-reset: dv-face-id calc(849126 + var(--dv-face-tick))
+        dv-face-code mod(calc(101101 + var(--dv-face-tick) * 13), 1000000)
+        dv-face-cmp mod(calc(941 + var(--dv-face-tick)), 10000)
+        dv-face-rtn mod(calc(982 + var(--dv-face-tick) * 3), 10000)
+        dv-face-ack mod(calc(110010 + var(--dv-face-tick) * 7), 1000000);
+    }
+
+    /*
+     * I varied the durations and starting delays across repeated row positions. The same
+     * calculations then update at different rates, making the portrait appear continuously
+     * processed.
+     */
+
+    .dv-codeface > span:nth-child(2n) {
+      animation-duration: 200000000ms;
+      animation-delay: -400ms;
+    }
+
+    .dv-codeface > span:nth-child(3n) {
+      animation-duration: 120000000ms;
+      animation-delay: -720ms;
+    }
+
+    .dv-codeface > span:nth-child(5n) {
+      animation-duration: 180000000ms;
+      animation-delay: -1160ms;
+    }
+
+    .dv-codeface > span::before {
+      /*
+       * I assembled the generated code line from the padded counters and fixed field labels. The
+       * repeated ID and code continue across the portrait width.
+       */
+
+      content: counter(dv-face-id,dv-face-eight) " " counter(dv-face-code,dv-face-six) " CMP " counter(dv-face-cmp,dv-face-four) " RTN " counter(dv-face-rtn,dv-face-four) " ACK " counter(dv-face-ack,dv-face-six) " " counter(dv-face-id,dv-face-eight) " " counter(dv-face-code,dv-face-six) " CMP " counter(dv-face-cmp,dv-face-four) " RTN " counter(dv-face-rtn,dv-face-four) " A";
+    }
+
+    /*
+     * I animate the face tick from zero to 600,000. The surrounding animation timings and step
+     * count decide how frequently each row changes.
+     */
+
+    @keyframes dv-face-process {
+      from {
+        --dv-face-tick: 0;
+      }
+
+      to {
+        --dv-face-tick: 600000;
+      }
+    }
+  }
+}
+
+/*
+ * I kept the prediction subtitle and completed valuation wording in the mono font. The
+ * final narrow-screen rules refine the machine headline, market gap and response height.
+ */
+
+.dv-predict-subtitle {
+  font: clamp(16px, 2vw, 20px)/140% var(--font-mono);
+}
+
+.dv-market-title {
+  font: 900 clamp(24px, 4vw, 64px)/1 var(--font-sans);
+  letter-spacing: -2px;
+}
+
+.dv-complete h2 {
+  font: 400 clamp(20px, 2vw, 40px)/120% var(--font-mono);
+  margin-top: 12px!important;
+  color: var(--dv-blue);
+}
+
+@media(max-width:652px) {
+  .dv-machine-text h2 {
+    font-size: clamp(32px, 8vw, 56px);
+  }
+
+  .dv-market {
+    gap: 16px;
+  }
+
+  .dv-result {
+    min-height: 96px;
+  }
+}
+
+/*
+ * I assign each faint prediction bar a width by its link destination. These approximate
+ * whole-percentage widths accompany the separate, more precise fictional percentages in
+ * the HTML; they are not calculated from those displayed values.
+ */
+
+.dv-projections [href="#advertising"] {
+  --prob: 94%;
+}
+
+.dv-projections :is([href="#validation"], [href="#abyss"]) {
+  --prob: 98%;
+}
+
+.dv-projections [href="#notifications"] {
+  --prob: 96%;
+}
+
+.dv-projections [href="#treatment"] {
+  --prob: 100%;
+}

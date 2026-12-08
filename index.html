@@ -1,0 +1,2415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <!--
+    I started by setting the character encoding and viewport. The stylesheet below imports the
+    shared rules and each territory, keeping the presentation in the CSS files.
+  -->
+
+  <head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <title>NULL™ - A Pharmaceutical Solution to the Internet</title>
+    <link href="css/styles.css" rel="stylesheet">
+  </head>
+  <body>
+
+    <!--
+      I kept these navigation links outside the moving map. This lets the visitor return to the
+      opening or check treatment from any territory.
+    -->
+
+    <nav class="hud">
+      <a href="#home">NULL™</a>
+      <a href="#treatment">Treatment</a>
+    </nav>
+
+    <!--
+      I used this fixed viewport as a window onto a larger map. The map moves behind it when a
+      section becomes the fragment target.
+    -->
+
+    <main class="viewport">
+
+      <!--
+        I put every station in the same map. The column and row classes supply coordinates to
+        CSS, keeping the scenes separated until the ending reveals the whole layout.
+      -->
+
+      <div class="map-of-dependence">
+
+        <!--
+          1. The Promise
+          I started with the capsule and the NULL wordmark. The capsule links to the
+          intervention, while the five dots let me enter the different territories from the same
+          opening scene.
+        -->
+
+        <div class="exposure-site">
+          <section id="home" class="scene ps">
+
+            <!--
+              I used this small stamp for the corporate identity. It gives the pharmaceutical
+              scenes a shared heading and a link back to the opening.
+            -->
+
+            <div class="ps-stamp">
+              <a href="#home">DEPENDENCE GROUP</a>
+              <span>Current Year: 2041</span>
+            </div>
+
+            <!--
+              I wrapped the capsule image in a link to the intervention. Its width and height
+              describe the image proportions, while CSS controls its displayed size.
+            -->
+
+            <div class="ps-promise-object">
+              <a class="ps-object-link" href="#science">
+                <img
+                  class="ps-capsule"
+                  src="assets/capsule.png"
+                  width="720"
+                  height="450"
+                  alt="Unmarked silver and green capsule"
+                >
+              </a>
+            </div>
+            <div class="ps-inscription">
+              <h1>NULL<span>™</span></h1>
+              <p>A pharmaceutical solution to the internet.</p>
+            </div>
+
+            <!--
+              These five links use the same territory destinations throughout the pharmaceutical
+              scenes. Their colours are assigned in core.css.
+            -->
+
+            <div class="ps-dots">
+              <a class="ps-dot" href="#advertising" title="The Advertising District"></a>
+              <a class="ps-dot" href="#validation" title="The Validation Economy"></a>
+              <a class="ps-dot" href="#notifications" title="The Notification Fields"></a>
+              <a class="ps-dot" href="#abyss" title="The Content Abyss"></a>
+              <a class="ps-dot" href="#data" title="The Data Vault"></a>
+            </div>
+          </section>
+        </div>
+
+
+        <!--
+          2. The Intervention
+          Here I placed the neuron photograph inside its own field. When this section is targeted,
+          CSS shrinks and fades the image over 15 seconds while revealing a separate dot near the
+          end. Reduced motion keeps the photograph still and the dot hidden.
+        -->
+
+        <div class="exposure-site column-3 row-2">
+          <section id="science" class="scene ps ps-science">
+
+            <!--
+              I used this small stamp for the corporate identity. It gives the pharmaceutical
+              scenes a shared heading and a link back to the opening.
+            -->
+
+            <div class="ps-stamp">
+              <a href="#home">DEPENDENCE GROUP</a>
+            </div>
+            <div class="ps-intervention-object">
+              <div class="ps-field">
+                <img
+                  src="assets/intervention-neurons.jpg"
+                  alt="Fluorescence micrograph of branching neurons"
+                  width="1000"
+                  height="1000"
+                >
+              </div>
+            </div>
+            <a class="ps-claim" href="#treatment">
+              <span>We don't change the internet.</span>
+              <strong>We change you.</strong>
+            </a>
+          </section>
+        </div>
+
+
+        <!--
+          3. The Administration
+          I kept both prescription states in this section. CSS requires exposure in all five
+          territories: advertising, validation and notifications each accept either of two radios,
+          while the abyss and data each use one. The available capsule appears once all five
+          territory conditions are satisfied.
+        -->
+
+        <div class="exposure-site column-3 row-7">
+          <section id="treatment" class="scene ps ps-treatment">
+
+            <!--
+              I used this small stamp for the corporate identity. It gives the pharmaceutical
+              scenes a shared heading and a link back to the opening.
+            -->
+
+            <div class="ps-stamp">
+              <a href="#home">DEPENDENCE GROUP</a>
+            </div>
+
+            <!--
+              This is the unavailable prescription. The missing dots link to territories whose
+              exposure controls have not been selected yet.
+            -->
+
+            <div class="insufficient-exposure">
+              <div class="ps-admin-object ps-unavailable">
+                <img
+                  class="ps-capsule"
+                  src="assets/capsule.png"
+                  width="720"
+                  height="450"
+                  alt="Unmarked silver and green capsule"
+                >
+              </div>
+              <p class="ps-decision">We can’t offer you a prescription yet.</p>
+
+              <!--
+                These five links use the same territory destinations throughout the
+                pharmaceutical scenes. Their colours are assigned in core.css.
+              -->
+
+              <div class="ps-dots missing">
+                <a class="ps-dot missing-advertising" href="#advertising" title="The Advertising District"></a>
+                <a class="ps-dot missing-validation" href="#validation" title="The Validation Economy"></a>
+                <a
+                  class="ps-dot missing-notifications"
+                  href="#notifications"
+                  title="The Notification Fields"
+                ></a>
+                <a class="ps-dot missing-abyss" href="#abyss" title="The Content Abyss"></a>
+                <a class="ps-dot missing-data" href="#data" title="The Data Vault"></a>
+              </div>
+            </div>
+
+            <!--
+              Here I placed the available prescription. The radio input is inside the capsule
+              label, making the object itself the control that starts the ending.
+            -->
+
+            <div class="sufficiently-dependent">
+              <div class="ps-admin-object">
+                <label class="ps-pill" title="Administer NULL and end this visit">
+                  <input class="art-control" type="radio" id="dose">
+                  <img
+                    class="ps-capsule"
+                    src="assets/capsule.png"
+                    width="720"
+                    height="450"
+                    alt="Unmarked silver and green capsule"
+                  >
+                </label>
+              </div>
+              <p class="ps-decision">You have seen enough.</p>
+              <p class="ps-admin-hint">Select the capsule to end this visit.</p>
+            </div>
+          </section>
+        </div>
+
+
+        <!--
+          4. The Advertising District / collision
+          I layered four billboards behind the LOOK AT ME pop-up. Closing that pop-up reveals
+          three more adverts and also records the advertising exposure.
+        -->
+
+        <div class="exposure-site column-1 row-1">
+          <section class="scene territory advertising ad-collision" id="advertising">
+
+            <!--
+              I put the repeated business statement behind the billboards. It fills the unused
+              space without needing another image.
+            -->
+
+            <div class="ad-wall">YOUR TIME. YOUR DESIRE. YOUR IDENTITY. YOUR ATTENTION. OUR BUSINESS. YOUR TIME. YOUR DESIRE. YOUR IDENTITY.</div>
+            <a class="ad-billboard ad-relevance" href="#validation">
+              <img alt="Two unbranded aluminium cans on a chartreuse background" src="assets/relevance.jpg">
+              <span>RELEVANCE™</span>
+              <strong>BE<br>SOMEBODY.</strong>
+              <small>SIGNIFICANCE EXPIRES AFTER 24 HOURS.</small>
+            </a>
+            <a class="ad-billboard ad-belong" href="#ad-belong">
+              <img alt="Angular glass bottle filled with amber perfume" src="assets/belong.jpg">
+              <span>BELONG™</span>
+              <strong>Become<br>wanted.</strong>
+              <small>EAU DE DÉSIR ↗</small>
+            </a>
+            <a class="ad-billboard ad-time" href="#ad-time">
+              <span>TIME+™ / SUBSCRIPTION SERVICE</span>
+              <strong>25:00</strong>
+              <small>24 HOURS IS NOT ENOUGH.</small>
+            </a>
+            <a class="ad-billboard ad-self" href="#ad-self">
+              <img alt="Pink-tinted shop-window mannequin and its reflection" src="assets/self.jpg">
+              <span>SELF™ PREMIUM</span>
+              <strong>UPGRADE<br>YOURSELF.</strong>
+            </a>
+
+            <!--
+              I kept the command and close control inside one pop-up. This lets them move
+              together, and hovering or focusing anywhere inside pauses the animation.
+            -->
+
+            <div class="ad-popup">
+              <a class="ad-command" href="#advertising-end">LOOK AT ME.<small>YOUR ATTENTION HAS BEEN PURCHASED. ↗</small></a>
+              <label class="ad-close ad-primary-close">
+                <input class="art-control" id="ad-primary" type="radio">
+                <span>×</span>
+              </label>
+            </div>
+
+            <!--
+              These three adverts are hidden at first. CSS reveals them when ad-primary is
+              checked, so dismissing the first demand produces more advertising.
+            -->
+
+            <div class="ad-primary-split">
+              <a href="#ad-self">BE BETTER.</a>
+              <a href="#ad-time">MORE LIFE.</a>
+              <a href="#advertising-end">TIRED OF ADS? ↗</a>
+            </div>
+            <a class="ad-quiet" href="#ad-nothing">NOTHING™<small>SILENCE IS A LUXURY. ↗</small></a>
+            <p class="ad-imprint">DEPENDENCE GROUP / MEDIA / EVERYTHING MUST BE SOLD.</p>
+          </section>
+        </div>
+
+
+        <!--
+          5. BELONG / fragrance
+          I used the perfume photograph as the main image and placed the campaign copy over it.
+          The links connect this promise of acceptance to connection, profiling and treatment.
+        -->
+
+        <div class="exposure-site column-2 row-1">
+          <section class="scene territory advertising ad-fragrance" id="ad-belong">
+            <img
+              alt="Amber perfume in a rectangular glass bottle with a square cap"
+              src="assets/belong.jpg"
+            >
+            <p class="ad-imprint">DEPENDENCE GROUP / EMOTIONAL GOODS / 2041</p>
+            <h2>BELONG<sup>™</sup></h2>
+            <p class="ad-eau">Eau de désir.</p>
+            <a class="ad-wanted" href="#notifications">Become<br>wanted.<small>For those who have everything except someone. ↗</small></a>
+            <a class="ad-personal" href="#data">Personalised for you. ↗</a>
+            <a class="ad-seal" href="#treatment">100%<br>ACCEPTANCE<small>Acceptance is conditional.</small></a>
+            <a class="ad-interrupt interrupt-self" href="#ad-self">
+              <small>SPONSORED / SELF™</small>
+              <strong>STILL NOT<br>GOOD ENOUGH?</strong>
+              <span>Upgrade your personality. ↗</span>
+            </a>
+          </section>
+        </div>
+
+
+        <!--
+          6. SELF / identity
+          Here I used the mannequin and its reflection to carry the idea of upgrading a person.
+          The sponsored insert keeps another product visible inside the same campaign.
+        -->
+
+        <div class="exposure-site column-1 row-2">
+          <section class="scene territory advertising ad-identity" id="ad-self">
+            <img alt="A shop-window mannequin looking towards its reflection" src="assets/self.jpg">
+            <p class="ad-imprint">SELF™ / PERSONALITY AS A SERVICE</p>
+            <h2>YOU.<br>BUT<br>BETTER.</h2>
+            <a class="ad-upgrade" href="#validation-end">UPGRADE YOURSELF. ↗</a>
+            <a class="ad-predicted" href="#data"><span class="ad-self-support">Being yourself is no longer enough.</span>Your next personality has already been selected.</a>
+            <a class="ad-terms" href="#treatment">*Your former self will no longer be supported.</a>
+            <a class="ad-interrupt interrupt-relevance" href="#advertising-end">
+              <small>SPONSORED / RELEVANCE™</small>
+              <strong>NEW YOU.<br>OLD NUMBERS.</strong>
+              <span>Be somebody. ↗</span>
+            </a>
+          </section>
+        </div>
+
+
+        <!--
+          7. TIME+ / subscription
+          I put the impossible 25:00 reading inside a clock face. The repeated BUY TIME strip
+          makes the offer feel insistent, while the links lead back into more consumption.
+        -->
+
+        <div class="exposure-site column-2 row-2">
+          <section class="scene territory advertising ad-clock" id="ad-time">
+            <p class="ad-imprint">TIME+™ / DEPENDENCE GROUP / TEMPORAL SERVICES</p>
+            <div class="ad-clock-face">
+              <span>24 HOURS IS NOT ENOUGH.</span>
+              <a href="#abyss">25:00</a>
+              <span>Because the world doesn't stop when you do.</span>
+            </div>
+            <div class="ad-ticker">BUY TIME BUY TIME BUY TIME BUY TIME BUY TIME BUY TIME BUY TIME BUY TIME</div>
+            <a class="ad-subscribe" href="#abyss">SUBSCRIBE TO YOUR FUTURE. ↗</a>
+            <a class="ad-interrupt interrupt-nothing" href="#ad-nothing">
+              <small>SPONSORED / NOTHING™</small>
+              <strong>TIRED OF<br>MORE?</strong>
+              <span>Buy a little less. ↗</span>
+            </a>
+          </section>
+        </div>
+
+
+        <!--
+          8. Advertising / rejection sequence
+          I stored five rejection stages as separate articles. The first four each have an unnamed
+          radio that stays checked when selected, allowing CSS to hide that stage and reveal the
+          next one. The final article has no radio.
+        -->
+
+        <div class="exposure-site column-5">
+          <section class="scene territory advertising ad-rejection" id="advertising-end">
+
+            <!--
+              The articles share the same stage. Only the current unchecked article is shown, so
+              I can advance the sequence with sibling selectors.
+            -->
+
+            <div class="ad-reject-stage">
+              <article class="ad-reject ad-reject-one">
+                <img
+                  alt="Two aluminium cans with their pull tabs facing forward"
+                  src="assets/relevance.jpg"
+                >
+                <p>RELEVANCE™ / SPONSORED</p>
+                <h2>YOU ARE<br>BECOMING<br>IRRELEVANT.</h2>
+                <a href="#validation">There's still time to become somebody. ↗</a>
+                <label class="ad-close">
+                  <input id="dismiss-one" type="radio">
+                  <span>×</span>
+                </label>
+              </article>
+
+              <article class="ad-reject ad-reject-two">
+                <div class="ad-split">
+                  <a href="#ad-nothing">
+                    <small>DEPENDENCE GROUP / SPONSORED</small>
+                    <strong>TIRED OF<br>BEING SOLD TO?</strong>
+                  </a>
+                  <a href="#ad-self">
+                    <small>SELF™</small>
+                    <strong>BE<br>BETTER.</strong>
+                  </a>
+                  <a href="#ad-time">
+                    <small>TIME+™</small>
+                    <strong>MORE<br>LIFE.</strong>
+                  </a>
+                </div>
+                <label class="ad-close">
+                  <input id="dismiss-two" type="radio">
+                  <span>×</span>
+                </label>
+              </article>
+
+              <article class="ad-reject ad-reject-many">
+
+                <!--
+                  I repeated eighteen links in a grid here. Each remains a real route to another
+                  scene, turning the multiplying adverts into navigation as well.
+                -->
+
+                <div class="ad-multiply">
+                  <a href="#ad-time">YOU NEED THIS</a>
+                  <a href="#validation">BE SOMEBODY.</a>
+                  <a href="#abyss">NOT ENOUGH</a>
+                  <a href="#ad-belong">BELONG™</a>
+                  <a href="#ad-self">UPGRADE</a>
+                  <a href="#advertising">LIMITED TIME</a>
+                  <a href="#notifications">DON'T LEAVE</a>
+                  <a href="#ad-belong">DESIRE</a>
+                  <a href="#advertising">BUY AGAIN</a>
+                  <a href="#ad-time">25:00</a>
+                  <a href="#validation">BE SEEN</a>
+                  <a href="#ad-self">SELF™</a>
+                  <a href="#ad-self">KEEP UP</a>
+                  <a href="#data">JUST FOR YOU</a>
+                  <a href="#validation">STAY RELEVANT</a>
+                  <a href="#ad-time">DON'T MISS OUT</a>
+                  <a href="#data">PRIVATE</a>
+                  <a href="#ad-nothing">NOTHING™</a>
+                </div>
+                <label class="ad-close">
+                  <input id="dismiss-many" type="radio">
+                  <span>×</span>
+                </label>
+              </article>
+
+              <article class="ad-reject ad-reject-three">
+                <p>NOTHING™ / PREMIUM ABSENCE</p>
+                <h2>Silence is<br>a luxury.</h2>
+                <div class="ad-empty"></div>
+                <p class="ad-fee">£19.99 <small>/ MONTH</small></p>
+                <a href="#home">Your freedom. Our subscription. ↗</a>
+                <label class="ad-close">
+                  <input id="ex-advertising" type="radio">
+                  <span>×</span>
+                </label>
+              </article>
+
+              <article class="ad-reject ad-reject-four">
+                <p>DEPENDENCE GROUP / INVENTORY RESERVED</p>
+                <h2>Even your rejection has commercial value.</h2>
+                <a href="#home">DEPENDENCE GROUP ↗</a>
+              </article>
+            </div>
+            <div class="ad-reject-links">
+              <a href="#advertising">More for you.</a>
+              <a href="#data">Your attention has value.</a>
+              <a href="#notifications">Someone is waiting.</a>
+            </div>
+          </section>
+        </div>
+
+
+        <!--
+          9. NOTHING / premium absence
+          I gave silence its own advert and subscription price. This keeps the promise of escape
+          inside the same commercial system as the louder campaigns.
+        -->
+
+        <div class="exposure-site column-4 row-1">
+          <section class="scene territory advertising ad-silence" id="ad-nothing">
+            <p class="silence-imprint">DEPENDENCE GROUP / PREMIUM ABSENCE</p>
+            <div class="silence-centre">
+              <h2>NOTHING™</h2>
+              <p>Silence is a luxury.</p>
+              <p class="silence-support">Nothing comes for free.</p>
+            </div>
+            <div class="silence-price">
+              <a href="#home">£19.99 <small>/ MONTH</small></a>
+              <p>Absence, available by subscription.</p>
+              <a href="#advertising-end">Terms of silence ↗</a>
+            </div>
+          </section>
+        </div>
+
+
+        <!--
+          10. The Validation Economy / zero
+          I placed the zero in front of grouped decorative hearts. Selecting the number
+          acknowledges the visitor, but the displayed total remains zero. This also records the
+          validation exposure.
+        -->
+
+        <div class="exposure-site column-5 row-2">
+          <section class="scene territory validation v-zero" id="validation">
+            <p class="v-mark">THE VALIDATION ECONOMY / 01 — ZERO</p>
+
+            <!--
+              I arranged the decorative hearts in twelve groups of twelve. CSS uses each group
+              and child position to calculate size, delay and the route towards the centre.
+            -->
+
+            <div class="v-zero-field">
+              <div>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+              </div>
+              <div>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+              </div>
+              <div>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+              </div>
+              <div>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+              </div>
+              <div>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+              </div>
+              <div>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+              </div>
+              <div>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+              </div>
+              <div>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+              </div>
+              <div>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+              </div>
+              <div>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+              </div>
+              <div>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+              </div>
+              <div>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+                <span>♥</span>
+              </div>
+            </div>
+            <label class="v-zero-number">
+              <input class="art-control" id="v-primary" type="radio">
+              <span>0</span>
+            </label>
+            <p class="v-zero-caption"><span>You are still here.</span><span class="v-self-ack">YOU ACKNOWLEDGED YOURSELF. IT DOES NOT COUNT.</span></p>
+            <p class="v-zero-question"><span>Does that count for anything?</span><span class="v-zero-response">It should.</span></p>
+            <nav class="v-links">
+              <a href="#validation-end">One more.</a>
+              <a href="#validation-hearts">What lies behind a heart?</a>
+              <a href="#validation-comparison">Everyone else</a>
+              <a href="#validation-unobserved">Would it matter?</a>
+              <a href="#advertising">Become somebody</a>
+            </nav>
+          </section>
+        </div>
+
+
+        <!--
+          11. Validation / behind every heart
+          I used details and summary for the individual admissions. Each heart opens
+          independently through the browser, so I can reveal the thought without a script.
+        -->
+
+        <div class="exposure-site column-6 row-3">
+          <section class="scene territory validation v-hearts" id="validation-hearts">
+            <p class="v-mark">THE VALIDATION ECONOMY / 02 — BEHIND EVERY HEART</p>
+            <h2>Behind every heart.</h2>
+            <p class="v-heart-subtitle">It was never just a like.</p>
+
+            <!--
+              Each details element holds a numbered heart and its admission. I also included
+              three link tiles to connect the grid to the other validation scenes.
+            -->
+
+            <div class="v-heart-grid">
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">01</span>
+                </summary>
+                <p>I wanted someone to notice.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">02</span>
+                </summary>
+                <p>I pretended not to care.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">03</span>
+                </summary>
+                <p>I deleted it because nobody liked it.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">04</span>
+                </summary>
+                <p>Please don’t forget me.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">05</span>
+                </summary>
+                <p>I wish I looked like her.</p>
+              </details>
+
+              <a class="v-heart-tile v-heart-link" href="#validation-comparison">
+                <span>♡</span>
+                <small>Everyone else ↗</small>
+              </a>
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">06</span>
+                </summary>
+                <p>I thought somebody would care.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">07</span>
+                </summary>
+                <p>I checked again before I went to sleep.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">08</span>
+                </summary>
+                <p>I don’t know which version of me is real.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">09</span>
+                </summary>
+                <p>I miss being with someone without a screen.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">10</span>
+                </summary>
+                <p>I was happy before I checked.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">11</span>
+                </summary>
+                <p>I wanted to share it, not count it.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">12</span>
+                </summary>
+                <p>I needed to know I still mattered.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">13</span>
+                </summary>
+                <p>I can’t remember when I stopped doing it for myself.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">14</span>
+                </summary>
+                <p>I wish I could be seen without being judged.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">15</span>
+                </summary>
+                <p>I wanted a conversation, not a number.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">16</span>
+                </summary>
+                <p>I rehearsed the caption more than the conversation.</p>
+              </details>
+
+              <a class="v-heart-tile v-heart-link" href="#validation-end">
+                <span>♡</span>
+                <small>One more ↗</small>
+              </a>
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">17</span>
+                </summary>
+                <p>I felt better for a few seconds.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">18</span>
+                </summary>
+                <p>I miss being looked at without a screen.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">19</span>
+                </summary>
+                <p>I made it look easier than it was.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">20</span>
+                </summary>
+                <p>I wanted my ex to see it.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">21</span>
+                </summary>
+                <p>I counted the people who didn’t respond.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">22</span>
+                </summary>
+                <p>I wanted to remember it, not perform it.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">23</span>
+                </summary>
+                <p>I forgot what I was trying to say.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">24</span>
+                </summary>
+                <p>I wasn’t happy. I just looked happy.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">25</span>
+                </summary>
+                <p>I keep editing the version of me they see.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">26</span>
+                </summary>
+                <p>I wish I could be ordinary.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">27</span>
+                </summary>
+                <p>I wanted to be invited, not followed.</p>
+              </details>
+
+              <a class="v-heart-tile v-heart-link" href="#validation-unobserved">
+                <span>♡</span>
+                <small>Without an audience ↗</small>
+              </a>
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">28</span>
+                </summary>
+                <p>I don’t know when sharing became proving.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">29</span>
+                </summary>
+                <p>I almost sent a message instead.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">30</span>
+                </summary>
+                <p>I wanted to be understood.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">31</span>
+                </summary>
+                <p>I felt lonely in a room full of people.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">32</span>
+                </summary>
+                <p>I wanted someone to ask how I was.</p>
+              </details>
+
+              <details class="v-heart-tile">
+                <summary>
+                  <span>♥</span>
+                  <span class="v-tile-number">33</span>
+                </summary>
+                <p>I don’t know why it matters so much.</p>
+              </details>
+            </div>
+            <p class="v-foot">Select a heart to reveal a thought.</p>
+            <nav class="v-links">
+              <a href="#validation">0 acknowledgements</a>
+              <a href="#validation-unobserved">Without witnesses</a>
+              <a href="#notifications">Someone might be listening</a>
+            </nav>
+          </section>
+        </div>
+
+
+        <!--
+          12. Validation / comparison
+          I repeated the same portrait structure with different images and counts. Opening a
+          portrait dims its public image and reveals a private thought over it.
+        -->
+
+        <div class="exposure-site row-5">
+          <section class="scene territory validation v-comparison" id="validation-comparison">
+            <p class="v-mark">THE VALIDATION ECONOMY / 03 — COMPARISON</p>
+
+            <!--
+              I used twelve local crops for the portraits. The summary holds the public image
+              and count, while the paragraph holds the private disclosure.
+            -->
+
+            <div class="v-portrait-grid">
+              <details class="v-portrait">
+                <summary>
+                  <img alt="Mannequin portrait 1" src="assets/validation-01.jpg">
+                  <span class="v-portrait-count"><span>♥</span> 87,420</span>
+                  <span class="v-comparison-thought">You should look like this.</span>
+                </summary>
+                <p class="v-private"><small>BEHIND THE NUMBER</small><span>I’m afraid to stop posting.</span></p>
+              </details>
+
+              <details class="v-portrait">
+                <summary>
+                  <img alt="Mannequin portrait 2" src="assets/validation-02.jpg">
+                  <span class="v-portrait-count"><span>♥</span> 231,018</span>
+                </summary>
+                <p class="v-private"><small>BEHIND THE NUMBER</small><span>I don’t recognise the face everyone loves.</span></p>
+              </details>
+
+              <details class="v-portrait">
+                <summary>
+                  <img alt="Mannequin portrait 3" src="assets/validation-03.jpg">
+                  <span class="v-portrait-count"><span>♥</span> 94,600</span>
+                  <span class="v-comparison-thought">You should have more by now.</span>
+                </summary>
+                <p class="v-private"><small>BEHIND THE NUMBER</small><span>I’m waiting for one particular person.</span></p>
+              </details>
+
+              <details class="v-portrait">
+                <summary>
+                  <img alt="Mannequin portrait 4" src="assets/validation-04.jpg">
+                  <span class="v-portrait-count"><span>♥</span> 1,281,440</span>
+                </summary>
+                <p class="v-private"><small>BEHIND THE NUMBER</small><span>I’m terrified of becoming irrelevant.</span></p>
+              </details>
+
+              <details class="v-portrait">
+                <summary>
+                  <img alt="Mannequin portrait 5" src="assets/validation-05.jpg">
+                  <span class="v-portrait-count"><span>♥</span> 320,801</span>
+                  <span class="v-comparison-thought">You should be somewhere else.</span>
+                </summary>
+                <p class="v-private"><small>BEHIND THE NUMBER</small><span>I can’t remember the last time I made something just for me.</span></p>
+              </details>
+
+              <details class="v-portrait">
+                <summary>
+                  <img alt="Mannequin portrait 6" src="assets/validation-06.jpg">
+                  <span class="v-portrait-count"><span>♥</span> 672,110</span>
+                </summary>
+                <p class="v-private"><small>BEHIND THE NUMBER</small><span>I wish somebody knew me outside the photograph.</span></p>
+              </details>
+
+              <details class="v-portrait">
+                <summary>
+                  <img alt="Mannequin portrait 7" src="assets/validation-07.jpg">
+                  <span class="v-portrait-count"><span>♥</span> 231,019</span>
+                </summary>
+                <p class="v-private"><small>BEHIND THE NUMBER</small><span>I still check whether the number has changed.</span></p>
+              </details>
+
+              <details class="v-portrait">
+                <summary>
+                  <img alt="Mannequin portrait 8" src="assets/validation-08.jpg">
+                  <span class="v-portrait-count"><span>♥</span> 87,421</span>
+                  <span class="v-comparison-thought">You should be happier.</span>
+                </summary>
+                <p class="v-private"><small>BEHIND THE NUMBER</small><span>I feel invisible when I put the phone down.</span></p>
+              </details>
+
+              <details class="v-portrait">
+                <summary>
+                  <img alt="Mannequin portrait 9" src="assets/validation-09.jpg">
+                  <span class="v-portrait-count"><span>♥</span> 480,008</span>
+                </summary>
+                <p class="v-private"><small>BEHIND THE NUMBER</small><span>I wanted to be loved, not recognised.</span></p>
+              </details>
+
+              <details class="v-portrait">
+                <summary>
+                  <img alt="Mannequin portrait 10" src="assets/validation-10.jpg">
+                  <span class="v-portrait-count"><span>♥</span> 87,422</span>
+                </summary>
+                <p class="v-private"><small>BEHIND THE NUMBER</small><span>I don’t know what to do when nobody is watching.</span></p>
+              </details>
+
+              <details class="v-portrait">
+                <summary>
+                  <img alt="Mannequin portrait 11" src="assets/validation-11.jpg">
+                  <span class="v-portrait-count"><span>♥</span> 710,901</span>
+                  <span class="v-comparison-thought">You should be someone else.</span>
+                </summary>
+                <p class="v-private"><small>BEHIND THE NUMBER</small><span>I wish I could stop comparing.</span></p>
+              </details>
+
+              <details class="v-portrait">
+                <summary>
+                  <img alt="Mannequin portrait 12" src="assets/validation-12.jpg">
+                  <span class="v-portrait-count"><span>♥</span> 199,002</span>
+                </summary>
+                <p class="v-private"><small>BEHIND THE NUMBER</small><span>I thought the number would make me feel different.</span></p>
+              </details>
+            </div>
+            <div class="v-comparison-copy">
+              <div class="v-comparison-heading">
+                <h2>EVERYONE IS DOING BETTER THAN YOU.</h2>
+                <p>At least, that’s what it looks like.</p>
+              </div>
+              <a href="#validation-end">AND YOU? <strong>0</strong> ↗</a>
+            </div>
+            <p class="v-foot">Select a portrait.</p>
+            <nav class="v-links">
+              <a href="#validation-hearts">What you cannot see</a>
+              <a href="#validation-unobserved">Look away</a>
+              <a href="#ad-self">The person you could have been</a>
+            </nav>
+          </section>
+        </div>
+
+
+        <!--
+          13. Validation / never enough
+          I built the count as a sequence of seven articles. Six radio selections reveal the
+          next article, and the required amount keeps increasing even after the displayed total
+          grows.
+        -->
+
+        <div class="exposure-site column-2 row-4">
+          <section class="scene territory validation v-never" id="validation-end">
+            <p class="v-mark">THE VALIDATION ECONOMY / 04 — NEVER ENOUGH</p>
+
+            <!--
+              I kept the stages in their viewing order. The checked input in one article reveals
+              the next article; the final input also completes this route to validation
+              exposure.
+            -->
+
+            <div class="v-sequence">
+              <article class="v-level v-level-0">
+                <p class="v-assess">PUBLIC VALUE / CONTINUOUS ASSESSMENT</p>
+                <div class="perceived-worth">0</div>
+                <p class="v-unit">ACKNOWLEDGEMENTS RECEIVED</p>
+                <label class="v-like">
+                  <input id="v-step-1" type="radio">
+                  <span>♥</span>
+                  <small>One more.</small>
+                </label>
+                <p class="v-message">Awaiting acknowledgement.</p>
+
+                <!--
+                  I paired the visible requirement with a native progress element. Its value and
+                  maximum show how the current total still falls short of the next demand.
+                -->
+
+                <div class="v-threshold">
+                  <div>
+                    <span>REQUIRED VALIDATION</span>
+                    <strong>1</strong>
+                  </div>
+                  <progress max="1" value="0"></progress>
+                  <p>INSUFFICIENT VALIDATION.</p>
+                </div>
+              </article>
+
+              <article class="v-level v-level-1">
+
+                <!--
+                  These hearts are decoration for the current count. I reused the grouped-heart
+                  CSS so the later stages can grow denser without a separate positioning rule
+                  for each heart.
+                -->
+
+                <div class="v-sparks">
+                  <div>
+                    <span>♥</span>
+                  </div>
+                </div>
+                <p class="v-assess">PUBLIC VALUE / CONTINUOUS ASSESSMENT</p>
+                <div class="perceived-worth">1</div>
+                <p class="v-unit">ACKNOWLEDGEMENTS RECEIVED</p>
+                <label class="v-like">
+                  <input id="v-step-2" type="radio">
+                  <span>♥</span>
+                  <small>One more.</small>
+                </label>
+                <p class="v-message">Someone noticed.</p>
+
+                <!--
+                  I paired the visible requirement with a native progress element. Its value and
+                  maximum show how the current total still falls short of the next demand.
+                -->
+
+                <div class="v-threshold">
+                  <div>
+                    <span>REQUIRED VALIDATION</span>
+                    <strong>10</strong>
+                  </div>
+                  <progress max="10" value="1"></progress>
+                  <p>INSUFFICIENT VALIDATION.</p>
+                </div>
+              </article>
+
+              <article class="v-level v-level-2">
+
+                <!--
+                  These hearts are decoration for the current count. I reused the grouped-heart
+                  CSS so the later stages can grow denser without a separate positioning rule
+                  for each heart.
+                -->
+
+                <div class="v-sparks">
+                  <div>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                  </div>
+                </div>
+                <p class="v-assess">PUBLIC VALUE / CONTINUOUS ASSESSMENT</p>
+                <div class="perceived-worth">10</div>
+                <p class="v-unit">ACKNOWLEDGEMENTS RECEIVED</p>
+                <label class="v-like">
+                  <input id="v-step-3" type="radio">
+                  <span>♥</span>
+                  <small>One more.</small>
+                </label>
+                <p class="v-message">They like you.</p>
+
+                <!--
+                  I paired the visible requirement with a native progress element. Its value and
+                  maximum show how the current total still falls short of the next demand.
+                -->
+
+                <div class="v-threshold">
+                  <div>
+                    <span>REQUIRED VALIDATION</span>
+                    <strong>100</strong>
+                  </div>
+                  <progress max="100" value="10"></progress>
+                  <p>INSUFFICIENT VALIDATION.</p>
+                </div>
+              </article>
+
+              <article class="v-level v-level-3">
+
+                <!--
+                  These hearts are decoration for the current count. I reused the grouped-heart
+                  CSS so the later stages can grow denser without a separate positioning rule
+                  for each heart.
+                -->
+
+                <div class="v-sparks">
+                  <div>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                  </div>
+                </div>
+                <p class="v-assess">PUBLIC VALUE / CONTINUOUS ASSESSMENT</p>
+                <div class="perceived-worth">100</div>
+                <p class="v-unit">ACKNOWLEDGEMENTS RECEIVED</p>
+                <label class="v-like">
+                  <input id="v-step-4" type="radio">
+                  <span>♥</span>
+                  <small>One more.</small>
+                </label>
+                <p class="v-message">You’re becoming somebody.</p>
+
+                <!--
+                  I paired the visible requirement with a native progress element. Its value and
+                  maximum show how the current total still falls short of the next demand.
+                -->
+
+                <div class="v-threshold">
+                  <div>
+                    <span>REQUIRED VALIDATION</span>
+                    <strong>1,000</strong>
+                  </div>
+                  <progress max="1000" value="100"></progress>
+                  <p>INSUFFICIENT VALIDATION.</p>
+                </div>
+              </article>
+
+              <article class="v-level v-level-4">
+
+                <!--
+                  These hearts are decoration for the current count. I reused the grouped-heart
+                  CSS so the later stages can grow denser without a separate positioning rule
+                  for each heart.
+                -->
+
+                <div class="v-sparks">
+                  <div>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                  </div>
+                  <div>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                  </div>
+                  <div>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                  </div>
+                </div>
+                <p class="v-assess">PUBLIC VALUE / CONTINUOUS ASSESSMENT</p>
+                <div class="perceived-worth">1,000</div>
+                <p class="v-unit">ACKNOWLEDGEMENTS RECEIVED</p>
+                <label class="v-like">
+                  <input id="v-step-5" type="radio">
+                  <span>♥</span>
+                  <small>One more.</small>
+                </label>
+                <p class="v-message">Imagine how much more you could be.</p>
+
+                <!--
+                  I paired the visible requirement with a native progress element. Its value and
+                  maximum show how the current total still falls short of the next demand.
+                -->
+
+                <div class="v-threshold">
+                  <div>
+                    <span>REQUIRED VALIDATION</span>
+                    <strong>10,000</strong>
+                  </div>
+                  <progress max="10000" value="1000"></progress>
+                  <p>INSUFFICIENT VALIDATION.</p>
+                </div>
+              </article>
+
+              <article class="v-level v-level-5">
+
+                <!--
+                  These hearts are decoration for the current count. I reused the grouped-heart
+                  CSS so the later stages can grow denser without a separate positioning rule
+                  for each heart.
+                -->
+
+                <div class="v-sparks">
+                  <div>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                  </div>
+                  <div>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                  </div>
+                  <div>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                  </div>
+                  <div>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                  </div>
+                  <div>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                    <span>♥</span>
+                  </div>
+                </div>
+                <p class="v-assess">PUBLIC VALUE / CONTINUOUS ASSESSMENT</p>
+                <div class="perceived-worth">10,000</div>
+                <p class="v-unit">ACKNOWLEDGEMENTS RECEIVED</p>
+                <label class="v-like">
+                  <input id="ex-validation" type="radio">
+                  <span>♥</span>
+                  <small>One more.</small>
+                </label>
+                <p class="v-message">You can’t stop now.</p>
+
+                <!--
+                  I paired the visible requirement with a native progress element. Its value and
+                  maximum show how the current total still falls short of the next demand.
+                -->
+
+                <div class="v-threshold">
+                  <div>
+                    <span>REQUIRED VALIDATION</span>
+                    <strong>1,000,000</strong>
+                  </div>
+                  <progress max="1000000" value="10000"></progress>
+                  <p>INSUFFICIENT VALIDATION.</p>
+                </div>
+              </article>
+
+
+              <!--
+                This is the final stage. I removed the selectable heart but kept another
+                threshold, so reaching one million still does not finish the demand for
+                validation.
+              -->
+
+              <article class="v-level v-level-6">
+                <p class="v-assess">PUBLIC VALUE / CONTINUOUS ASSESSMENT</p>
+                <div class="perceived-worth">1,000,000</div>
+                <p class="v-unit">ACKNOWLEDGEMENTS RECEIVED</p>
+                <div class="v-last-heart">♡</div>
+                <p class="v-message">Why doesn’t it feel any different?</p>
+                <p class="v-last-question">How many would be enough?</p>
+                <p class="v-insufficient">NEXT THRESHOLD: 10,000,000.</p>
+              </article>
+            </div>
+            <nav class="v-links">
+              <a href="#validation-unobserved">What if nobody could see?</a>
+              <a href="#validation-hearts">A person behind the number</a>
+              <a href="#validation-comparison">Everyone else</a>
+              <a href="#data">Public value</a>
+            </nav>
+          </section>
+        </div>
+
+
+        <!--
+          14. Validation / unobserved
+          I reduced this composition to a question and a few links. The quieter layout gives the
+          visitor space to consider an identity without an audience.
+        -->
+
+        <div class="exposure-site column-4 row-6">
+          <section class="scene territory validation v-unobserved" id="validation-unobserved">
+            <p class="v-mark">THE VALIDATION ECONOMY / 05 — UNOBSERVED</p>
+            <div class="v-unobserved-centre">
+              <p>0 followers</p>
+              <h2>Who are you without an audience?</h2>
+              <p class="v-unobserved-reassurance">Some things can belong to you alone.</p>
+              <span>♡</span>
+            </div>
+            <nav class="v-links">
+              <a href="#validation">Return to zero</a>
+              <a href="#validation-hearts">Another person</a>
+              <a href="#treatment">Stop caring</a>
+            </nav>
+          </section>
+        </div>
+
+
+        <!--
+          15. The Notification Fields / everyone is typing
+          I separated the decorative typing field from the selectable signals. The highlighted
+          signal reveals an empty message and records the notification exposure.
+        -->
+
+        <div class="exposure-site row-3">
+          <section class="scene territory notifications n-typing" id="notifications">
+            <p class="n-mark">THE NOTIFICATION FIELDS / 01 — EVERYONE IS TYPING</p>
+
+            <!--
+              I used three empty spans as background layers. CSS draws the repeated typing
+              symbols and gives each layer a different scale and drift.
+            -->
+
+            <div class="n-field">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <a class="n-signal" href="#notifications-disconnected">
+              <span class="n-dots"><i></i><i></i><i></i></span>
+            </a>
+
+            <!--
+              This radio records the opening notification interaction. Its checked state reveals
+              the empty message and removes the unread badge.
+            -->
+
+            <label class="n-signal n-primary">
+              <input class="art-control" id="n-primary" type="radio">
+              <span class="n-dots"><i></i><i></i><i></i></span>
+            </label>
+            <a class="n-signal" href="#notifications-conversations">
+              <span class="n-dots"><i></i><i></i><i></i></span>
+            </a>
+            <a class="n-signal" href="#notifications-end">
+              <span class="n-dots"><i></i><i></i><i></i></span>
+            </a>
+            <div class="n-centre">
+              <h2>Everyone is<br>typing.</h2>
+              <p>Someone might need you.</p>
+              <div class="n-primary-message">
+                <div class="n-empty-message"></div>
+                <p>Message received. No words.</p>
+              </div>
+            </div>
+            <nav class="n-foot">
+              <a href="#notifications-conversations">Things left unsaid</a>
+              <a href="#notifications-end">Still waiting</a>
+              <a href="#notifications-disconnected">No longer available</a>
+              <a href="#validation">Has anyone noticed you?</a>
+            </nav>
+          </section>
+        </div>
+
+
+        <!--
+          16. Notifications / things left unsaid
+          I placed each unsent line in its own container so CSS can position it separately. Some
+          lines are links, allowing the unfinished conversation to lead into another scene.
+        -->
+
+        <div class="exposure-site column-1 row-5">
+          <section class="scene territory notifications n-conversations" id="notifications-conversations">
+            <p class="n-mark">THE NOTIFICATION FIELDS / 02 — THINGS LEFT UNSAID</p>
+            <header class="n-conversation-heading">
+              <h2 class="n-conversation-title">Things left unsaid.</h2>
+              <p>We have never had more ways to talk.<br>And so much left to say.</p>
+            </header>
+
+            <!--
+              Each line has its own class so I can scatter the text across the field. The
+              repeated Not sent label keeps the fragments connected as unfinished messages.
+            -->
+
+            <div class="n-poetry">
+              <div class="n-line n-line-1">
+                <a href="#notifications-end">I still think about you.</a>
+                <small>Not sent.</small>
+              </div>
+              <div class="n-line n-line-2">
+                <a href="#notifications">I’m sorry I stopped replying.</a>
+                <small>Not sent.</small>
+              </div>
+              <div class="n-line n-line-3">
+                <a href="#notifications-disconnected">I wish we still talked.</a>
+                <small>Not sent.</small>
+              </div>
+              <div class="n-line n-line-4">
+                <span>I didn’t know that would be the last time.</span>
+                <small>Not sent.</small>
+              </div>
+              <div class="n-line n-line-5">
+                <a href="#notifications-disconnected">I needed you that night.</a>
+                <small>Not sent.</small>
+              </div>
+              <div class="n-line n-line-6">
+                <span>I hope you’re happy.</span>
+                <small>Not sent.</small>
+              </div>
+              <div class="n-line n-line-7">
+                <span>I don’t know how to start again.</span>
+                <small>Not sent.</small>
+              </div>
+              <div class="n-line n-line-8">
+                <span>Do you ever think about me?</span>
+                <small>Not sent.</small>
+              </div>
+              <a class="n-poem-signal" href="#notifications-end">
+                <span class="n-dots"><i></i><i></i><i></i></span>
+              </a>
+            </div>
+            <nav class="n-foot">
+              <a href="#notifications">Everyone is typing</a>
+              <a href="#notifications-disconnected">Leave conversation</a>
+              <a href="#ad-belong">Become wanted.</a>
+            </nav>
+          </section>
+        </div>
+
+
+        <!--
+          17. Notifications / waiting
+          I used a radio control to send the question and reveal the waiting sequence. CSS times
+          the receipts, typing indicator and final silence from the newly displayed response.
+        -->
+
+        <div class="exposure-site column-6 row-5">
+          <section class="scene territory notifications connection-pending" id="notifications-end">
+            <p class="n-mark">THE NOTIFICATION FIELDS / 03 — WAITING</p>
+            <div class="n-presence-header">
+              <span class="n-online">Online now</span>
+            </div>
+            <div class="n-centre">
+              <div class="n-before">
+                <h2>Is anybody there?</h2>
+                <label class="n-send"><input class="n-control" id="ex-notifications" type="radio">Send message <span>↗</span></label>
+              </div>
+              <div class="n-after">
+                <p class="n-message">Is anybody there?</p>
+
+                <!--
+                  I kept each receipt in a separate timed layer. The timings cover 31 seconds,
+                  then the concluding message appears in the same space.
+                -->
+
+                <div class="n-wait-score">
+                  <div class="n-wait-phase">
+                    <p class="n-receipt">Sent.</p>
+                  </div>
+                  <div class="n-wait-phase n-wait-delivered">
+                    <p class="n-receipt">Delivered.</p>
+                    <p>Perhaps they’re busy.</p>
+                  </div>
+                  <div class="n-wait-phase n-wait-read">
+                    <p class="n-receipt">Read.</p>
+                    <p>Perhaps they don’t know what to say.</p>
+                  </div>
+                  <div class="n-wait-phase n-wait-thinking">
+                    <p class="n-receipt">Read.</p>
+                    <p>Perhaps they’re still thinking.</p>
+                  </div>
+                  <div class="n-response">
+                    <span class="n-dots"><i></i><i></i><i></i></span>
+                    <p class="n-receipt">Typing…</p>
+                  </div>
+                  <div class="n-wait-conclusion">
+                    <p class="n-receipt">No response.</p>
+                    <h2>You weren’t waiting for a message.</h2>
+                    <p>You were waiting to feel less alone.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <nav class="n-foot">
+              <a href="#notifications-disconnected">Leave conversation</a>
+              <a href="#notifications">Everyone is typing</a>
+            </nav>
+          </section>
+        </div>
+
+
+        <!--
+          18. Notifications / disconnected
+          I kept the offline symbol and message together in the centre. The links offer a return
+          to the signals or a route towards treatment.
+        -->
+
+        <div class="exposure-site column-5 row-7">
+          <section class="scene territory notifications n-disconnected" id="notifications-disconnected">
+            <p class="n-mark">THE NOTIFICATION FIELDS / 04 — DISCONNECTED</p>
+            <div class="n-centre">
+              <span class="n-offline-dot"></span>
+              <h2>You don’t have to be available.</h2>
+              <p>Not every silence needs to be filled.</p>
+            </div>
+            <nav class="n-foot">
+              <a href="#notifications">Return to the signals</a>
+              <a href="#treatment">A life beyond waiting.</a>
+            </nav>
+          </section>
+        </div>
+
+
+        <!--
+          19. The Content Abyss
+          I placed the whole feed inside one local scrolling container. Its leaves progress from
+          an editorial opening to overload, fragmentation, noise and finally the repeated
+          request for more.
+        -->
+
+        <div class="exposure-site column-4 row-4">
+          <section class="scene territory abyss" id="abyss">
+
+            <!--
+              I made the feed focusable with tabindex so it can be reached by keyboard. Its
+              scroll stays inside this territory instead of scrolling the entire map.
+            -->
+
+            <div class="ab-scroll" tabindex="0">
+
+              <!--
+                I started the feed with a masthead, headline and three competing stories. The
+                links and scroll cue sit underneath to encourage the next action.
+              -->
+
+              <div class="ab-leaf ab-opening">
+                <div class="ab-mast">
+                  <span>THE CONTENT ABYSS / 2041</span>
+                  <span>UPDATED CONTINUOUSLY</span>
+                </div>
+                <h2 class="ab-title">EVERYTHING.<span>ALL OF THE TIME.</span></h2>
+                <p class="ab-subtitle">You haven’t seen everything yet.</p>
+                <div class="ab-lead">
+                  <article>
+                    <span class="ab-kicker">Just now / Life</span>
+                    <h3>Someone got married.</h3>
+                  </article>
+
+                  <article>
+                    <span class="ab-kicker">Just now / For you</span>
+                    <h3>A photograph of breakfast.</h3>
+                  </article>
+
+                  <article>
+                    <span class="ab-kicker">Just now / World</span>
+                    <h3>The planet is getting warmer.</h3>
+                  </article>
+                </div>
+                <div class="ab-opening-foot">
+                  <a href="#advertising">SPONSORED CONTENT ↗</a>
+                  <a href="#data">RECOMMENDED FOR YOU ↗</a>
+                  <span class="ab-scroll-cue">MORE BELOW <span>↓</span></span>
+                </div>
+              </div>
+
+              <!--
+                I repeated article containers in a two-column grid. Ordinary updates and serious
+                news share the same structure, bringing them into the same stream.
+              -->
+
+              <div class="ab-leaf ab-information">
+                <div class="ab-information-grid">
+                  <article>
+                    <h3><a href="#notifications">Someone you used to know.</a></h3>
+                  </article>
+
+                  <article>
+                    <h3>Ten ways to improve yourself.</h3>
+                    <p class="ab-kicker">Something you might have missed.</p>
+                  </article>
+
+                  <article>
+                    <h3>A child is missing.</h3>
+                  </article>
+
+                  <article>
+                    <h3>Someone is having the best day of their life.</h3>
+                    <p class="ab-kicker">Recommended for you.</p>
+                  </article>
+
+                  <article>
+                    <h3>Scientists issue a warning.</h3>
+                  </article>
+
+                  <article>
+                    <h3>A dog learning to swim.</h3>
+                  </article>
+
+                  <article>
+                    <h3>Someone has died.</h3>
+                    <p class="ab-kicker">While you were away.</p>
+                  </article>
+
+                  <article>
+                    <h3>An offer you shouldn’t miss.</h3>
+                  </article>
+
+                  <article>
+                    <h3>Someone is happier than you.</h3>
+                    <p class="ab-kicker">You might also like this.</p>
+                  </article>
+
+                  <article>
+                    <h3>Another video begins.</h3>
+                  </article>
+                </div>
+              </div>
+
+              <!--
+                Here I paired unrelated events with the same NEXT label. The repeated card
+                structure gives each item the same visual priority.
+              -->
+
+              <div class="ab-leaf ab-equivalence">
+                <div class="ab-mast">
+                  <span>EVERYTHING IS CONTENT.</span>
+                  <span>ALL ITEMS / SAME PRIORITY</span>
+                </div>
+                <div class="ab-pairs">
+                  <article>
+                    <span>A country is at war.</span>
+                    <small>NEXT.</small>
+                  </article>
+
+                  <article>
+                    <span>Someone has changed their profile picture.</span>
+                    <small>NEXT.</small>
+                  </article>
+
+                  <article>
+                    <span>A species has become extinct.</span>
+                    <small>NEXT.</small>
+                  </article>
+
+                  <article>
+                    <a href="#advertising">A new fragrance is available.</a>
+                    <small>NEXT.</small>
+                  </article>
+
+                  <article>
+                    <span>Thousands have lost their homes.</span>
+                    <small>NEXT.</small>
+                  </article>
+
+                  <article>
+                    <a href="#validation">Someone has reached a million followers.</a>
+                    <small>NEXT.</small>
+                  </article>
+
+                  <article>
+                    <span>A mother is looking for her son.</span>
+                    <small>NEXT.</small>
+                  </article>
+
+                  <article>
+                    <span>Your favourite product is back in stock.</span>
+                    <small>NEXT.</small>
+                  </article>
+                </div>
+              </div>
+
+              <!--
+                I repeated the bands and the falling-behind message to fill more than one
+                viewport. CSS crops and offsets the lines so the feed becomes harder to take in.
+              -->
+
+              <div class="ab-leaf ab-saturation">
+                <p class="ab-band">BREAKING. RECOMMENDED. TRENDING. BREAKING. RECOMMENDED. TRENDING. </p>
+                <p class="ab-band">SOMETHING YOU MISSED. SOMETHING NEW. SOMETHING YOU MISSED. SOMETHING NEW. </p>
+                <p class="ab-band">WATCH THIS. READ THIS. BUY THIS. WATCH THIS. READ THIS. BUY THIS. </p>
+                <p class="ab-band">EVERYONE IS TALKING ABOUT THIS. EVERYONE IS TALKING ABOUT THIS. </p>
+                <p class="ab-band">IMPORTANT UPDATE. LIMITED TIME. IMPORTANT UPDATE. LIMITED TIME. </p>
+                <p class="ab-band">YOU NEED TO SEE THIS. KEEP WATCHING. YOU NEED TO SEE THIS. KEEP WATCHING. </p>
+                <p class="ab-band">SOMEONE SHARED SOMETHING. SOMEONE SHARED SOMETHING. </p>
+                <p class="ab-band">DON’T MISS OUT. DON’T FALL BEHIND. DON’T MISS OUT. DON’T FALL BEHIND. </p>
+                <p class="ab-band">NEW CONTENT. NEW CONTENT. NEW CONTENT. NEW CONTENT. NEW CONTENT. NEW CONTENT. </p>
+                <p class="ab-band">MORE STORIES. MORE VIDEOS. MORE NEWS. MORE STORIES. MORE VIDEOS. MORE NEWS. </p>
+                <p class="ab-band">BEFORE YOU GO. ONE MORE THING. BEFORE YOU GO. ONE MORE THING. </p>
+                <p class="ab-band">KEEP WATCHING. KEEP READING. KEEP GOING. KEEP WATCHING. KEEP READING. KEEP GOING. </p>
+                <p class="ab-band">YOU ARE FALLING BEHIND. YOU ARE FALLING BEHIND. </p>
+                <p class="ab-band">YOU ARE FALLING BEHIND. YOU ARE FALLING BEHIND. </p>
+                <p class="ab-band">YOU ARE FALLING BEHIND. YOU ARE FALLING BEHIND. </p>
+                <p class="ab-band">YOU ARE FALLING BEHIND. YOU ARE FALLING BEHIND. </p>
+                <p class="ab-keep">Keep going.</p>
+              </div>
+
+              <!--
+                I broke the wording down across separate paragraphs. Keeping each fragment in
+                the markup lets CSS vary its size and opacity while the language falls apart.
+              -->
+
+              <div class="ab-leaf ab-fragment">
+                <p class="ab-line">SOMETHING YOU NEED TO SEE.</p>
+                <p class="ab-line">SOMETHING YOU NEED TO KNOW.</p>
+                <p class="ab-line">SOMETHING YOU NEED.</p>
+                <p class="ab-line">SOMETHING YOU</p>
+                <p class="ab-line">SOMETHING</p>
+                <p class="ab-line">SOME THING</p>
+                <p class="ab-line">S_M_TH_NG</p>
+                <p class="ab-line">S M T H N G</p>
+                <p class="ab-line">S M T _ _ _</p>
+                <p class="ab-line">M O R E</p>
+                <p class="ab-line">M _ R E</p>
+                <p class="ab-line">M _ _ _</p>
+                <p class="ab-line">_ _ _ _</p>
+                <p class="ab-line">KEEP GOING.</p>
+                <p class="ab-line">KEEP GO_NG.</p>
+                <p class="ab-line">K_EP G__NG.</p>
+                <p class="ab-line">K__P ____G.</p>
+                <p class="ab-line">____ _____.</p>
+              </div>
+
+              <!--
+                I placed a static text-symbol block above a separate television-static background.
+                Both scroll with the feed; CSS supplies the photograph and its darkening gradient.
+              -->
+
+              <div class="ab-leaf ab-noise">
+                <div class="ab-symbols">░0#_+▒#█/▒█0_/−00/█▓█×00−:0▓.█░▓0█_██▒−░×0:−.▓/00−0▓▒1#.+0:_−:▒#×#_:▓/▓.11#01×▓_░#_×▓0+10█1/:/▒×##/.#00█/×░▓−.1−+×_░×▓▓−1−▓−1_/__.0+0+:░█▓+▒0#:░0█#/0+/0_##<br>.░█/▒11.−::█#×/█+█▓−::−_+#█1+▒█/##0▒1░█0.0/.+:−▓001▓/░0×..×:1_0▓█░×█−+▒_0_×0+_×−░.1:−▓+▓:−+.▒00▓_▒_▒1#/█0++1/.0█×#×#█░1▒/▒#/−#:−#0+:+#0█_−:0▒_.×▒/█::1/▒11▒<br>_▒−/▒×−−/░00_×0−−▓▒×#▒1.█−0:1/▒−.:0−░+×++#_▓▒░_▓−_░×▓█░#█0_▓+.▒001▒:.▒−+█×.▓█▒_00_.0▓+−_/▓+▒::+0+░×▒_#▒▓▒+█1█0+001+0:▓_0▒0_█+−░0▓▓−1▓▓.█▒█00▓/█100_+−0█░▓::<br>0×0#█▒×_:1:1:_00−░×−:1−██▓█+:░#.█░0×#00×−_−0×▓1:××░:._0█0▒/#█.×░▒_.×_/0_1×1█×░#−▓█10:0:.▒▓×▒///1.+0−#▒/░0░//./█/×.×++.×10:█_0:−▒░0#░░00+−0#+0▓.▒−+_░−0#._▓█<br>0−×██+▓0×░−×/▒01█░░/0+._░.+1▓_+0−▓/:1/__0_0−//×.▓._▒1▓1▒▓░▒█×1×00░0.+0█#..:×0+0101#▓#++++/:/#+░10+..+▒+▓#▒0#1▓/#1−░__1░−00▒:▓█.▓−.▒/++▒−−0:▓:.██___#░.▒░█1█<br>0▓:#0#××+1/:._+×█00▒/+/−░▒.▓−█▓_▒█1▒×:0+00_111/1××__░▓0█−_.:▒▒0+▓#+1:+██0./_/++×−_░1▒/11_..−−#+█#▓░#+▓+10▓1+▓:+░×0█×:−._10▒░0▓0_█×▓0▒.0:+−:0/.+1█/▓1▒1+█░:▒<br>+█▒0−░−1██00.00×_1▒+×+#+/█..▒×001▒░××010−1:▒1_0░0/#1▓×▒×11−#▓+██▒−×:█_:#░+▓▒/::/▓.▒█.1−111▓0/▒×█−▒▒00▒1/#+0░▒▒0▓▓1.+▓█░#░░:1−█0+█:░▓−:/_.+_:/−−▒░:+/▒.×#11×<br>░..▓/+00▒#░█░▒/−1×0/_×::0█▓.00+−/00+×0#_000▓█1+._▓00░_×0█░/++█11.×−×:.0−×−/+1█░.0×#0/−▓#1█01+×█1+_//_:−#×██#█−_+/11+001_00:×.0−▒▓−00▓▒█0:▓0█0:/:001+/+0_01/<br>×1▓/−0−−+×_▓×▓░#:1:▒−:++0+.:#▒.█/+.▒0:−×1#−10+##.██/#▒/▒−0.▓░×/0#0.░█▒░█:.00/−_░001/1:█0+█:_×█01#_1▒#0:#/▓/0░:_░.▒−×××_−░0_0__:−_▓█▓_░░0+#1█_▒▒/:#:0:0×:/0█<br>:::░−▓−0−█_/××▓_0×+:░10░./░#+.1×#..11/+0×+0×0#+#░_+×█/0:10×+░+0▒_.01/▒#/:█−█_.▒:█░▓/:0_▓000_00/010█/×0:−█0##××▓▓▓0██__1▓0_00░▒0▒█#1+1█/0/.▓/▓█0.××××░×▒/_0/<br>0//█#−_/._×−░00::░:0−+▓▒.:▓+.:1▒:▒░▒0×#/×▓.#+#:−#/0:−×▒:█+.▓0/▓10▒+▒▓+:░▓▓−:0−#▒−▒.░.█/.0/+×_█−/#/▓0#/#×█:▓█▓#▒.+×1__0:1:░++0×1/_░:▒▒░▓_+#+0−+1▒_000▓0▒×/00<br>▒+×_−▓#/00▒▓×.██░1−#0.1_#/._:░0▒//.▓0×▒××#0−010/#0#+█0_▓0#█▒×++×░:0▓/×0▓.×#:1▓##/−▒+:░█▒0−/░/00▓.1█1×/___0.█░.▒.+.░./##:▒.:0+:▓▓0█_░▓▒0▓▓−__1▓−▒−+▒001:+_##<br>░./.::█#00░::0+#×/1▒−1._1+_+/▒×01▓0×+█░░0_++×/×−0+0▒▒1//+×.█.+▒▓#.01+#/░×.█−+#:1▒1░×▓1+░1██░░▓×00.▒░+×1×//█:█0−.░_#+/:▓.█#:.−_#█/░:#▓1:−▓+/░░░0▒▓+▓#./▒█/▒_<br>/█#█0▓××░:::▒░█░:#/░▓00▓1#:00_//−░−:▓_██/0/▓.#_0/01:0×▒−0█▒−+#0/1...:░_.:█0░█+:1+0▒_#1░/−−█+::▒1▓.▓▓.▓+░+−0█▓−+:+._×−/░░0█_×.×░×−/░0×:_/_−█▒×_//10/░▒.#0:1░<br>:×▒0█▓+█+−11._#0#+░▒._░▓░▓▒0##:░::01−×−░▓._▒░0#0▒:+−−.0+1█▒░1▓░−._×█+00▒−#_1+/▒░1_▓×1_:+░0/_/#▒▒0_:▒−×0.0░:.░1×10_0▓▒░#0:/:#▒█::█1/−1/█▓▒0█0▓+:+_11▓/█×█−×0<br>▒×0▒/.█0/█/00−+0_█.#:×#.▓1−.▓+#._0_×_+:▒:1/1█▓−__/░#01▓/:█0:.#▓×#1#−1#/+_░#0/1█_░.0/00▒_./×/_█×/+0.×//×▓.−:▒/0▓00×▓#▓×██░▒.▒+:░░#█#.▒1█▓.0▓▒#░000×#_█1█1−█_<br>::.00×01/1×▓−█▒▓.:▒+1:#×▓_×_.:0::█××░░▒−+▓0░#0_+.01░_:0#▓_▒.0▓−:▒.::▓#/█−█/░0−#:−−:▒:_▓▓█#0░/::█_01/:+−1+█.#0█1█0−▒▓::_░▒:0▓▒░▒_0▓_▓█10.█0_0▒+10██−_▒:×1▓▓+<br>▓/▒_░11##░/+/:×█▓0▒−▒#−█+:0/▓█▒._0+0×#/−00_#−/█.−+#█.×10_#▒++█/░/█:−#▓1█11░█#00:10×001░▓:−##×█_.+:0_×#−._.0█▓#_▒00▒/0+#×:.0.01/:1_▓█00:×:0░░▒:010._+−0█1/▓+<br>##▓▒0█+▓▒:1+0__░_█0░/▒+0×▒0█/1−░..#▒▓.00−#/▒×#:▓0::.0+.▓−−+1░−0:−/×.▒//█//00▓×1:░.0×▓▒+/0−0−▒█#01_█1█+0+−_█::−▓1#0:−.:−/+▒×/░1/░1░0+0▒0▒−0−−/.██_.▒+_:_10░×<br>_#/▓1█▒#×██_▓▒▒▓▒.#_+/░:█×░_:░1/_−+░1_▒#█0_0×░×█+:_.×#▒:00█.▓#1−×█▒0+/▓_::×█.1−█▒.█.−1:0░/10×:.█:−×0:0░0█░1.█10_:_0:−0▓/0+▓.0█0▓▒0▒#.:+█++_0▓_▒0#█0/−×10+01<br>▓▓▓+_0__/010▓1−░/_:░×█+▒0░_.▒█░_▓+/×−:0#_0×//0×▒:−█▓/#−▓.█:██▒_+##××−+#0▓░.+1010×▒.+█1#×▓:+−#_+▓█1░−#▓█/0:−::+××0▒1:▓::░×░+1×/_▒.▒_#_0×_−▓▒/×1:0−░0█_×0█#█×<br>×:█▓░××−#××█1×00░0−▒+1:█..00░1+.×▓/▓▓1▓_0+░0.░░×░░0█░:░1:1_█+×▓11−#▒//01−×1▒:▓▒×░#.+▓/+−#_0.+0.0:#1#:11.:0.−0−0+0█+░+▓00+█−×/×:1░░:1/.×░×▒/+▒▓█+−×░░0+▒0░−.</div>
+                <div class="ab-static"></div>
+              </div>
+
+              <!--
+                I ended the scroll in a darker leaf. The request controls let the visitor keep
+                asking even when the responses have stopped offering new content.
+              -->
+
+              <div class="ab-leaf ab-absence">
+
+                <!--
+                  I stored all four responses and three MORE controls together. The checked-state
+                  selectors advance through them in the intended selection order. The first MORE radio
+                  also satisfies the abyss exposure condition; the other two continue the responses.
+                -->
+
+                <div class="ab-request">
+                  <div class="ab-answer">
+                    <p class="ab-blank">You’ve reached the end.</p>
+                    <p class="ab-return">Nothing new.</p>
+                    <p class="ab-still">Still nothing.</p>
+                    <div class="ab-last">
+                      <p>There is nothing left.</p>
+                      <small>Why did you keep asking?</small>
+                    </div>
+                  </div>
+                  <label class="ab-more ab-more-1"><input id="ex-abyss" type="radio">MORE.</label>
+                  <label class="ab-more ab-more-2"><input id="ab-more-2" type="radio">MORE.</label>
+                  <label class="ab-more ab-more-3"><input id="ab-more-3" type="radio">MORE.</label>
+                </div>
+                <div class="ab-exits">
+                  <a href="#notifications-disconnected">Still there? ↗</a>
+                  <a href="#data">Recommended for you ↗</a>
+                  <a href="#treatment">Nothing more ↗</a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+
+        <!--
+          20. The Data Vault
+          I kept four chambers inside one scrolling container. The inventory, machine-readable
+          portrait, predictions and market value form one continuous route through the same
+          system.
+        -->
+
+        <div class="exposure-site column-6 row-1">
+          <section class="scene territory data" id="data-vault">
+
+            <!--
+              I gave the vault its own keyboard-focusable scroll area. The fragment links can
+              reach specific chambers while the outer map stays on the same station.
+            -->
+
+            <div class="dv-scroll" tabindex="0">
+
+              <!--
+                I started with a fictional stock register. The data fragment targets this
+                chamber, and tabindex allows it to receive focus without adding another stop to
+                the usual tab order.
+              -->
+
+              <div class="dv-chamber dv-inventory" id="data" tabindex="-1">
+                <header class="dv-mast">
+                  <span>DEPENDENCE GROUP / HUMAN ASSET DIVISION</span>
+                  <span>STOCK REGISTER / 2041</span>
+                </header>
+
+                <!--
+                  I kept the records in table rows and cells. CSS lays the cells out as a grid,
+                  while the flagged entries pick out a few records in orange.
+                -->
+
+                <table class="dv-register">
+                  <tr>
+                    <td>08490120 <b>RTN</b> 103</td>
+                    <td>08490133 <b>CMP</b> 182</td>
+                    <td>08490146 <b>PUR</b> 261</td>
+                    <td>08490159 <b>ACK</b> 340</td>
+                    <td>08490172 <b>VIE</b> 419</td>
+                    <td>08490185 <b>MSG</b> 498</td>
+                  </tr>
+
+                  <tr>
+                    <td>08490198 <b>RTN</b> 577</td>
+                    <td>08490211 <b>CMP</b> 656</td>
+                    <td>08490224 <b>PUR</b> 735</td>
+                    <td>08490237 <b>ACK</b> 814</td>
+                    <td>08490250 <b>VIE</b> 893</td>
+                    <td>08490263 <b>MSG</b> 972</td>
+                  </tr>
+
+                  <tr>
+                    <td class="flagged">08490276 <b>RTN</b> 054</td>
+                    <td>08490289 <b>CMP</b> 133</td>
+                    <td>08490302 <b>PUR</b> 212</td>
+                    <td>08490315 <b>ACK</b> 291</td>
+                    <td>08490328 <b>VIE</b> 370</td>
+                    <td>08490341 <b>MSG</b> 449</td>
+                  </tr>
+
+                  <tr>
+                    <td>08490354 <b>RTN</b> 528</td>
+                    <td>08490367 <b>CMP</b> 607</td>
+                    <td>08490380 <b>PUR</b> 686</td>
+                    <td>08490393 <b>ACK</b> 765</td>
+                    <td>08490406 <b>VIE</b> 844</td>
+                    <td>08490419 <b>MSG</b> 923</td>
+                  </tr>
+
+                  <tr>
+                    <td>08490432 <b>RTN</b> 005</td>
+                    <td class="flagged">08490445 <b>CMP</b> 084</td>
+                    <td>08490458 <b>PUR</b> 163</td>
+                    <td>08490471 <b>ACK</b> 242</td>
+                    <td>08490484 <b>VIE</b> 321</td>
+                    <td>08490497 <b>MSG</b> 400</td>
+                  </tr>
+
+                  <tr>
+                    <td>08490510 <b>RTN</b> 479</td>
+                    <td>08490523 <b>CMP</b> 558</td>
+                    <td>08490536 <b>PUR</b> 637</td>
+                    <td>08490549 <b>ACK</b> 716</td>
+                    <td>08490562 <b>VIE</b> 795</td>
+                    <td>08490575 <b>MSG</b> 874</td>
+                  </tr>
+
+                  <tr>
+                    <td>08490588 <b>RTN</b> 953</td>
+                    <td>08490601 <b>CMP</b> 035</td>
+                    <td class="flagged">08490614 <b>PUR</b> 114</td>
+                    <td>08490627 <b>ACK</b> 193</td>
+                    <td>08490640 <b>VIE</b> 272</td>
+                    <td>08490653 <b>MSG</b> 351</td>
+                  </tr>
+
+                  <tr>
+                    <td>08490666 <b>RTN</b> 430</td>
+                    <td>08490679 <b>CMP</b> 509</td>
+                    <td>08490692 <b>PUR</b> 588</td>
+                    <td>08490705 <b>ACK</b> 667</td>
+                    <td>08490718 <b>VIE</b> 746</td>
+                    <td>08490731 <b>MSG</b> 825</td>
+                  </tr>
+
+                  <tr>
+                    <td>08490744 <b>RTN</b> 904</td>
+                    <td>08490757 <b>CMP</b> 983</td>
+                    <td>08490770 <b>PUR</b> 065</td>
+                    <td class="flagged">08490783 <b>ACK</b> 144</td>
+                    <td>08490796 <b>VIE</b> 223</td>
+                    <td>08490809 <b>MSG</b> 302</td>
+                  </tr>
+
+                  <tr>
+                    <td>08490822 <b>RTN</b> 381</td>
+                    <td>08490835 <b>CMP</b> 460</td>
+                    <td>08490848 <b>PUR</b> 539</td>
+                    <td>08490861 <b>ACK</b> 618</td>
+                    <td>08490874 <b>VIE</b> 697</td>
+                    <td>08490887 <b>MSG</b> 776</td>
+                  </tr>
+
+                  <tr>
+                    <td>08490900 <b>RTN</b> 855</td>
+                    <td>08490913 <b>CMP</b> 934</td>
+                    <td>08490926 <b>PUR</b> 016</td>
+                    <td>08490939 <b>ACK</b> 095</td>
+                    <td class="flagged">08490952 <b>VIE</b> 174</td>
+                    <td>08490965 <b>MSG</b> 253</td>
+                  </tr>
+
+                  <tr>
+                    <td>08490978 <b>RTN</b> 332</td>
+                    <td>08490991 <b>CMP</b> 411</td>
+                    <td>08491004 <b>PUR</b> 490</td>
+                    <td>08491017 <b>ACK</b> 569</td>
+                    <td>08491030 <b>VIE</b> 648</td>
+                    <td>08491043 <b>MSG</b> 727</td>
+                  </tr>
+
+                  <tr>
+                    <td>08491056 <b>RTN</b> 806</td>
+                    <td>08491069 <b>CMP</b> 885</td>
+                    <td>08491082 <b>PUR</b> 964</td>
+                    <td>08491095 <b>ACK</b> 046</td>
+                    <td>08491108 <b>VIE</b> 125</td>
+                    <td class="flagged">08491121 <b>MSG</b> 204</td>
+                  </tr>
+
+                  <tr>
+                    <td>08491134 <b>RTN</b> 283</td>
+                    <td>08491147 <b>CMP</b> 362</td>
+                    <td>08491160 <b>PUR</b> 441</td>
+                    <td>08491173 <b>ACK</b> 520</td>
+                    <td>08491186 <b>VIE</b> 599</td>
+                    <td>08491199 <b>MSG</b> 678</td>
+                  </tr>
+
+                  <tr>
+                    <td>08491212 <b>RTN</b> 757</td>
+                    <td>08491225 <b>CMP</b> 836</td>
+                    <td>08491238 <b>PUR</b> 915</td>
+                    <td>08491251 <b>ACK</b> 994</td>
+                    <td>08491264 <b>VIE</b> 076</td>
+                    <td>08491277 <b>MSG</b> 155</td>
+                  </tr>
+
+                  <tr>
+                    <td class="flagged">08491290 <b>RTN</b> 234</td>
+                    <td>08491303 <b>CMP</b> 313</td>
+                    <td>08491316 <b>PUR</b> 392</td>
+                    <td>08491329 <b>ACK</b> 471</td>
+                    <td>08491342 <b>VIE</b> 550</td>
+                    <td>08491355 <b>MSG</b> 629</td>
+                  </tr>
+
+                  <tr>
+                    <td>08491368 <b>RTN</b> 708</td>
+                    <td>08491381 <b>CMP</b> 787</td>
+                    <td>08491394 <b>PUR</b> 866</td>
+                    <td>08491407 <b>ACK</b> 945</td>
+                    <td>08491420 <b>VIE</b> 027</td>
+                    <td>08491433 <b>MSG</b> 106</td>
+                  </tr>
+
+                  <tr>
+                    <td>08491446 <b>RTN</b> 185</td>
+                    <td class="flagged">08491459 <b>CMP</b> 264</td>
+                    <td>08491472 <b>PUR</b> 343</td>
+                    <td>08491485 <b>ACK</b> 422</td>
+                    <td>08491498 <b>VIE</b> 501</td>
+                    <td>08491511 <b>MSG</b> 580</td>
+                  </tr>
+
+                  <tr>
+                    <td>08491524 <b>RTN</b> 659</td>
+                    <td>08491537 <b>CMP</b> 738</td>
+                    <td>08491550 <b>PUR</b> 817</td>
+                    <td>08491563 <b>ACK</b> 896</td>
+                    <td>08491576 <b>VIE</b> 975</td>
+                    <td>08491589 <b>MSG</b> 057</td>
+                  </tr>
+
+                  <tr>
+                    <td>08491602 <b>RTN</b> 136</td>
+                    <td>08491615 <b>CMP</b> 215</td>
+                    <td class="flagged">08491628 <b>PUR</b> 294</td>
+                    <td>08491641 <b>ACK</b> 373</td>
+                    <td>08491654 <b>VIE</b> 452</td>
+                    <td>08491667 <b>MSG</b> 531</td>
+                  </tr>
+                </table>
+
+                <!--
+                  I included the initial count as text and a second span for CSS-generated counter text.
+                  The CSS syntax check enables the generated version when its round() and mod()
+                  expressions are accepted. Reduced motion keeps the initial count still.
+                -->
+
+                <div class="dv-total">
+                  <small>THE DATA VAULT / INVENTORY</small>
+                  <h2 class="dv-count"><span class="dv-count-base">8,492,016</span><span class="dv-count-live"></span></h2>
+                  <p>HUMAN ASSETS.</p>
+                  <small>No individual is without commercial potential.</small>
+                </div>
+                <footer class="dv-mast">
+                  <span></span>
+                  <span>INVENTORY EXPANDING.</span>
+                </footer>
+              </div>
+
+              <!--
+                Here I turned the person into a silhouette filled with generated codes. The
+                neighbouring scanner links directly to the prediction chamber.
+              -->
+
+              <div class="dv-chamber dv-machine">
+                <header class="dv-mast">
+                  <span>ASSET / 00849126</span>
+                  <span>IDENTITY RESOLVED</span>
+                </header>
+                <div class="dv-machine-grid">
+                  <div class="dv-portrait">
+                    <div class="dv-silhouette">
+
+                      <!--
+                        I left these spans empty because their code strings come from CSS pseudo-elements.
+                        When the counter calculation syntax is supported and no reduced motion is requested,
+                        different animation timings update the rows at different rates. Otherwise the code
+                        strings stay static.
+                      -->
+
+                      <div class="dv-codeface">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                      </div>
+                    </div>
+                    <div class="dv-portrait-id">00849126 / HUMAN<br>FORMAT / MACHINE-READABLE</div>
+                  </div>
+                  <div class="dv-machine-text">
+                    <p class="dv-kicker">FORMAT CONVERSION / 02</p>
+                    <h2>YOU ARE WHAT WE KNOW ABOUT YOU.</h2>
+                    <p>All remaining information is commercially irrelevant.</p>
+
+                    <!--
+                      I paired the linked barcode with a parked scanner image. For a fine pointer with hover,
+                      CSS requests that image as the cursor over the machine grid and barcode link, with a
+                      crosshair fallback.
+                    -->
+
+                    <div class="dv-scan-unit">
+                      <a class="dv-scan-target" href="#dv-predict">
+                        <span class="dv-barcode"></span>
+                        <span class="dv-scan-caption"><span>00849126 / SCAN ASSET</span><span>READY TO READ.</span></span>
+                      </a>
+                      <span class="dv-scanner-park"></span>
+                    </div>
+                  </div>
+                </div>
+                <footer class="dv-mast">
+                  <span>NAME FIELD / NOT REQUIRED</span>
+                  <span>IDENTITY CONVERSION COMPLETE.</span>
+                </footer>
+              </div>
+
+              <!--
+                I gave this chamber a fragment target for the scanner link. The fictional probabilities
+                are written into the markup; CSS assigns separate, approximate whole-percentage widths
+                to their background bars.
+              -->
+
+              <div class="dv-chamber dv-predict" id="dv-predict" tabindex="-1">
+                <header class="dv-mast">
+                  <span>BEHAVIOURAL PROJECTION / 03</span>
+                  <span>PROFILE 00849126</span>
+                </header>
+                <h2 class="dv-predict-title">FREE WILL<span>AS PROBABILITY.</span></h2>
+                <p class="dv-predict-subtitle">Your next decision is already known.</p>
+
+                <!--
+                  The first four predictions link to their related territories; the fifth links to
+                  treatment. Each percentage is fixed artwork text, not a calculation about the visitor.
+                -->
+
+                <div class="dv-projections">
+                  <a href="#advertising">
+                    <span>Will purchase to compensate for perceived inadequacy.</span>
+                    <strong>94.2<small>%</small></strong>
+                  </a>
+                  <a href="#validation">
+                    <span>Will seek external confirmation of self-worth.</span>
+                    <strong>97.8<small>%</small></strong>
+                  </a>
+                  <a href="#notifications">
+                    <span>Will repeatedly check for signs of connection.</span>
+                    <strong>96.4<small>%</small></strong>
+                  </a>
+                  <a href="#abyss">
+                    <span>Will continue consuming beyond meaningful satisfaction.</span>
+                    <strong>98.6<small>%</small></strong>
+                  </a>
+                  <a href="#treatment">
+                    <span>Will surrender personal information in exchange for convenience.</span>
+                    <strong>99.1<small>%</small></strong>
+                  </a>
+                </div>
+                <footer class="dv-mast">
+                  <span>BEHAVIOURAL MODEL STABLE.</span>
+                </footer>
+              </div>
+
+              <!--
+                I finished with the commercial valuation. Selecting the price records the data
+                exposure and reveals the completed valuation response.
+              -->
+
+              <div class="dv-chamber dv-market">
+                <header class="dv-mast">
+                  <span>VALUATION / 04</span>
+                  <span>ASSET 00849126 / RECORD</span>
+                </header>
+                <div class="dv-valuation">
+                  <h2 class="dv-market-title">YOU ARE WORTH SOMETHING.</h2>
+                  <p class="dv-kicker">ESTIMATED COMMERCIAL VALUE</p>
+
+                  <!--
+                    I put the radio inside the price label so the valuation itself can be
+                    selected. CSS reads ex-data to update this chamber and the prescription
+                    gate.
+                  -->
+
+                  <label class="commercial-worth">
+                    <input id="ex-data" type="radio">
+                    <span>£4.81</span>
+                    <small>INSPECT ASSET ↗</small>
+                  </label>
+                  <div class="dv-barcode"></div>
+                  <div class="dv-result">
+                    <div class="dv-unopened">
+                      <p>ATTENTION / BEHAVIOUR / FUTURE PURCHASES</p>
+                    </div>
+                    <div class="dv-complete">
+                      <p>VALUATION COMPLETE.</p>
+                      <h2>No further information required.</h2>
+                    </div>
+                  </div>
+                </div>
+                <footer class="dv-mast">
+                  <span>VALUATION / COMMERCIAL ATTENTION</span>
+                  <span>Subject to market conditions.</span>
+                </footer>
+                <div class="dv-exits">
+                  <a href="#advertising">CONSUMER PROFILE ↗</a>
+                  <a href="#validation">APPROVAL DEPENDENCY ↗</a>
+                  <a href="#notifications">COMMUNICATION FREQUENCY ↗</a>
+                  <a href="#abyss">CONSUMPTION HISTORY ↗</a>
+                  <a href="#treatment">BEHAVIOURAL INTERVENTION ↗</a>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!--
+      I kept the final message outside the map so it stays centred after the atlas fades away.
+      CSS reveals this overlay during the last part of the treatment sequence.
+    -->
+
+    <section class="dependency-resolved">
+      <p>You no longer need to be here.</p>
+    </section>
+  </body>
+</html>

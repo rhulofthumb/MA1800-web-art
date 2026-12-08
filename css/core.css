@@ -1,0 +1,838 @@
+/*
+ * 1. I started by loading the local fonts. Archivo carries the campaign type, Playfair
+ * Display carries the more personal text, and Fira Code carries the technical labels. I
+ * kept separate symbol fonts for the arrows, blocks and hearts.
+ */
+
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 400 900;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url("../fonts/archivo.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/playfair-display-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/playfair-display.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/fira-code-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fira Code";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("../fonts/fira-code-symbols.woff2") format("woff2");
+  unicode-range: U+2197, U+2588, U+2591-2593;
+}
+
+@font-face {
+  font-family: "Noto Sans Symbols 2";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/noto-sans-symbols-2.woff2") format("woff2");
+  unicode-range: U+2661, U+2665;
+}
+
+/*
+ * 2. I stored the shared colours, fonts and scene dimensions here. --w follows the
+ * viewport width, while --h sets the base map tile height to at least 920 pixels. Individual
+ * scene rules can override that height; station wrappers allow local vertical scrolling.
+ */
+
+:root {
+  color-scheme: dark;
+  --font-sans: "Archivo", "Fira Code", "Noto Sans Symbols 2";
+  --font-serif: "Playfair Display", "Fira Code", "Noto Sans Symbols 2";
+  --font-mono: "Fira Code", "Noto Sans Symbols 2";
+  --ink: #101411;
+  --paper: #e9eadf;
+  --acid: #c4f77b;
+  --muted: #a0aa9b;
+  --w: 100vw;
+  --h: max(100svh, 920px);
+  font: 400 100%/150% var(--font-sans);
+  font-synthesis: none;
+  font-variant-ligatures: none;
+  font-variant-emoji: text;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/*
+ * I used border-box so padding and borders fit inside the stated dimensions. I then reset
+ * the main margins and keep the page itself from scrolling, because navigation moves the
+ * map instead.
+ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body, h1, h2, h3, p, figure {
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+}
+
+/*
+ * I let links inherit their surrounding colour and gave their underline some space. The
+ * heading rules keep the display type tight, while selection and keyboard focus receive
+ * their own visible colours.
+ */
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+button, input {
+  font: inherit;
+}
+
+h1, h2, h3 {
+  line-height: 97%;
+  letter-spacing: -1px;
+  word-spacing: 1px;
+}
+
+::selection {
+  background: var(--acid);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 4px solid #f3a846;
+  outline-offset: 4px;
+}
+
+/*
+ * 3. I made a fixed window onto the map and clipped anything outside it. This keeps the
+ * outer page still while fragment links choose a different station.
+ */
+
+.viewport {
+  position: fixed;
+  inset: 0;
+  overflow: clip;
+  overscroll-behavior: none;
+  scrollbar-width: none;
+  background: #0c100e;
+}
+
+/*
+ * I calculated the distance between stations from the scene width and height, adding a
+ * quarter of each dimension as a gap. Negative translation brings the selected coordinates
+ * into the window. The transition makes that move visible.
+ */
+
+.map-of-dependence {
+  --step-x: calc(var(--w) + var(--w) / 4);
+  --step-y: calc(var(--h) + var(--h) / 4);
+  --world-w: calc(6 * var(--step-x) + var(--w));
+  --world-h: calc(7 * var(--step-y) + var(--h));
+  position: relative;
+  width: var(--world-w);
+  height: var(--world-h);
+  background: #0c100e;
+  --x: 0;
+  --y: 0;
+  transform: translate(calc(-1 * var(--x) * var(--step-x)), calc(-1 * var(--y) * var(--step-y)));
+  transition: transform 1160ms ease-in-out;
+}
+
+/*
+ * Each wrapper holds one station at its column and row, limits its visible height to the
+ * viewport and allows local vertical scrolling. In browsers supporting interactivity, the
+ * target selector enables the active station; home is enabled when no scene is targeted.
+ */
+
+.exposure-site {
+  --x: 0;
+  --y: 0;
+  position: absolute;
+  top: calc(var(--y) * var(--step-y));
+  left: calc(var(--x) * var(--step-x));
+  width: var(--w);
+  height: min(var(--h), 100dvh);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  interactivity: inert;
+}
+
+.exposure-site:has(> .scene:target, > .scene :target), body:not(:has(.scene:target, .scene :target)) .exposure-site:has(> #home) {
+  interactivity: auto;
+}
+
+/*
+ * I gave the scenes one shared canvas size, responsive padding and an isolated stacking
+ * context. This lets each territory build its layers without mixing them with the
+ * neighbouring stations.
+ */
+
+.scene {
+  position: relative;
+  width: var(--w);
+  height: var(--h);
+  padding: clamp(24px, 5vw, 88px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  isolation: isolate;
+}
+
+/*
+ * I assigned the horizontal coordinates here. The same variable positions a station and
+ * moves the map when a target is found inside that column. The data fragments are included
+ * because they target chambers within a scene.
+ */
+
+.column-1, .map-of-dependence:has(.column-1 :is(.scene, #data, #dv-predict):target) {
+  --x: 1;
+}
+
+.column-2, .map-of-dependence:has(.column-2 :is(.scene, #data, #dv-predict):target) {
+  --x: 2;
+}
+
+.column-3, .map-of-dependence:has(.column-3 :is(.scene, #data, #dv-predict):target) {
+  --x: 3;
+}
+
+.column-4, .map-of-dependence:has(.column-4 :is(.scene, #data, #dv-predict):target) {
+  --x: 4;
+}
+
+.column-5, .map-of-dependence:has(.column-5 :is(.scene, #data, #dv-predict):target) {
+  --x: 5;
+}
+
+.column-6, .map-of-dependence:has(.column-6 :is(.scene, #data, #dv-predict):target) {
+  --x: 6;
+}
+
+/*
+ * I used the same approach for the rows. Each target supplies --y to the map, so the
+ * horizontal and vertical coordinates can be selected independently.
+ */
+
+.row-1, .map-of-dependence:has(.row-1 :is(.scene, #data, #dv-predict):target) {
+  --y: 1;
+}
+
+.row-2, .map-of-dependence:has(.row-2 :is(.scene, #data, #dv-predict):target) {
+  --y: 2;
+}
+
+.row-3, .map-of-dependence:has(.row-3 :is(.scene, #data, #dv-predict):target) {
+  --y: 3;
+}
+
+.row-4, .map-of-dependence:has(.row-4 :is(.scene, #data, #dv-predict):target) {
+  --y: 4;
+}
+
+.row-5, .map-of-dependence:has(.row-5 :is(.scene, #data, #dv-predict):target) {
+  --y: 5;
+}
+
+.row-6, .map-of-dependence:has(.row-6 :is(.scene, #data, #dv-predict):target) {
+  --y: 6;
+}
+
+.row-7, .map-of-dependence:has(.row-7 :is(.scene, #data, #dv-predict):target) {
+  --y: 7;
+}
+
+/*
+ * I stretched each radio over its positioned container and made it transparent. The
+ * browser stores its checked state while the artwork supplies the visible control. The
+ * shared label focus outline here applies to direct children with the art-control class;
+ * territory-specific rules cover other controls.
+ */
+
+input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0%;
+  cursor: pointer;
+}
+
+label:has(> .art-control) {
+  cursor: pointer;
+}
+
+label:has(> .art-control:focus-visible) {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+/*
+ * 4. I gave the three pharmaceutical artworks the same palette, grid and centred
+ * alignment. The flexible middle row leaves room for the capsule or neuron image between
+ * the stamp and the wording.
+ */
+
+.ps {
+  --ps-bg: #0c100e;
+  --ps-ink: #e7e5da;
+  --ps-muted: #96a397;
+  --ps-accent: #bce38b;
+  background: var(--ps-bg);
+  color: var(--ps-ink);
+  font: 400 16px/145% var(--font-sans);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto auto;
+  place-items: center;
+  padding: clamp(20px, 4vw, 64px);
+  padding-bottom: max(48px, 5vh);
+  min-height: 0;
+  text-align: center;
+}
+
+/*
+ * I reset the local text spacing and link treatment, then added a quieter focus outline
+ * for the pharmaceutical controls. This keeps the small interface details consistent
+ * across the three scenes.
+ */
+
+.ps :is(h1, p) {
+  margin: 0;
+}
+
+.ps a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.ps :is(a, label):focus-visible, .ps label:has(input:focus-visible) {
+  outline: 1px solid var(--ps-accent);
+  outline-offset: 8px;
+}
+
+/*
+ * I spread the corporate stamp across the top row and used the mono font for its smaller
+ * text. Its hover colour makes the home link respond without changing the layout.
+ */
+
+.ps-stamp {
+  align-self: start;
+  justify-self: stretch;
+  display: flex;
+  justify-content: space-between;
+  font: 500 12px/140% var(--font-mono);
+  letter-spacing: 1px;
+  color: var(--ps-muted);
+}
+
+.ps-stamp a:hover {
+  color: var(--ps-ink);
+}
+
+/*
+ * I centred the objects inside flexible grid containers. The capsule keeps its image
+ * proportions and is limited by the visible viewport height, so it can fit above the
+ * headline.
+ */
+
+.ps-promise-object, .ps-intervention-object, .ps-admin-object {
+  min-height: 0;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+.ps-object-link {
+  display: grid;
+  place-items: center;
+  width: min(100%, 620px);
+}
+
+.ps-capsule {
+  display: block;
+  width: 100%;
+  max-height: 44dvh;
+  height: auto;
+  object-fit: contain;
+}
+
+/*
+ * I used a brightness transition to make the linked capsule respond to hover and keyboard
+ * focus. The image remains the same size while its appearance changes.
+ */
+
+:is(.ps-object-link, .ps-pill) .ps-capsule {
+  transition: filter 500ms ease;
+}
+
+.ps-object-link:hover .ps-capsule, .ps-object-link:focus-visible .ps-capsule {
+  filter: brightness(115%);
+}
+
+/*
+ * I kept the wordmark and promise in a small grid. clamp() scales the main type between
+ * fixed limits, and the trademark is sized relative to the wordmark.
+ */
+
+.ps-inscription {
+  display: grid;
+  gap: 12px;
+}
+
+.ps-inscription h1 {
+  font-size: clamp(56px, 12vw, 176px);
+  font-weight: 900;
+  line-height: 86%;
+  letter-spacing: -8px;
+}
+
+.ps-inscription h1 span {
+  font-size: 19%;
+  vertical-align: top;
+  letter-spacing: 0;
+  margin-left: 4px;
+}
+
+.ps-inscription p {
+  max-width: 100%;
+  font: 500 12px/155% var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #c4cdc1;
+}
+
+/*
+ * I gave each territory dot a 44-pixel link area but drew only an 8-pixel circle inside
+ * it. The larger area makes the small signal easier to select, while --signal supplies its
+ * territory colour.
+ */
+
+.ps-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: clamp(20px, 4vh, 44px) 0;
+}
+
+.ps-dot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.ps-dot::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  background: var(--signal);
+  border-radius: 50%;
+  transition: box-shadow 240ms, transform 240ms;
+}
+
+.ps-dot:is(:hover, :focus-visible)::before {
+  transform: scale(140%);
+  box-shadow: 0 0 12px var(--signal);
+}
+
+/*
+ * 5. I adjusted the grid for the intervention and placed the photograph and replacement
+ * point in the same cell. A radial mask softens the photograph into the background.
+ */
+
+.ps-science {
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: clamp(20px, 5vh, 48px);
+}
+
+.ps-field {
+  display: grid;
+  place-items: center;
+  width: min(100%, 540px, 57dvh);
+  aspect-ratio: 1;
+}
+
+.ps-field img {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  mask-image: radial-gradient(circle closest-side, #000 38%, #000b 64%, transparent 100%);
+}
+
+.ps-field::after {
+  content: "";
+  grid-area: 1 / 1;
+  width: 8px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--ps-accent);
+  box-shadow: 0 0 16px #bce38b70;
+  opacity: 0%;
+}
+
+/*
+ * I start both 15-second animations when the intervention is the fragment target. One
+ * reduces the photograph to nothing, while the other brings in the small point near the
+ * end.
+ */
+
+#science:target .ps-field img {
+  animation: ps-attenuate-field 15000ms ease-in-out both;
+}
+
+#science:target .ps-field::after {
+  animation: ps-reveal-point 15000ms ease-in-out both;
+}
+
+/*
+ * I held the field at full size at the start, reduced it through the middle keyframe, and
+ * finished at zero scale and opacity. The point has its own keyframes so it can appear
+ * later.
+ */
+
+@keyframes ps-attenuate-field {
+  0%, 16% {
+    transform: scale(100%);
+    opacity: 100%;
+  }
+
+  58% {
+    transform: scale(58%);
+    opacity: 80%;
+  }
+
+  100% {
+    transform: scale(0%);
+    opacity: 0%;
+  }
+}
+
+@keyframes ps-reveal-point {
+  0%, 78% {
+    opacity: 0%;
+  }
+
+  100% {
+    opacity: 100%;
+  }
+}
+
+/*
+ * I set the two-part claim as a centred grid and used the accent colour on its stronger
+ * line. The hover change connects the wording to its treatment link.
+ */
+
+.ps-claim {
+  display: grid;
+  gap: 8px;
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.ps-claim strong {
+  color: var(--ps-accent);
+  font-weight: 650;
+}
+
+.ps-claim:hover strong {
+  color: var(--ps-ink);
+}
+
+/*
+ * 6. I gave the prescription a darker background and a shared grid for its unavailable and
+ * available states. The available state starts hidden; styles.css reveals it after all
+ * five exposures.
+ */
+
+.ps-treatment {
+  position: relative;
+  overflow: clip;
+  --ps-bg: #080a08;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: clamp(12px, 3vh, 32px);
+}
+
+.ps-treatment :is(.insufficient-exposure, .sufficiently-dependent) {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  gap: 8px;
+  grid-template-rows: minmax(0, 1fr) auto 68px;
+  place-items: center;
+}
+
+.ps-treatment .sufficiently-dependent {
+  display: none;
+}
+
+/*
+ * I constrained the prescription capsule separately from the opening capsule. The
+ * unavailable object is dimmed, and the decision and hint occupy their own rows below it.
+ */
+
+.ps-admin-object {
+  height: 100%;
+}
+
+.ps-admin-object > :is(.ps-capsule, label) {
+  width: min(100%, 432px);
+}
+
+.ps-admin-object .ps-capsule {
+  max-height: 42dvh;
+}
+
+.ps-unavailable {
+  opacity: 16%;
+}
+
+.ps-decision {
+  font: 400 clamp(16px, 2vw, 24px)/150% var(--font-sans);
+  letter-spacing: 0;
+}
+
+.ps-treatment .ps-dots {
+  margin: 0;
+}
+
+/*
+ * I made the capsule label a positioned container so the transparent radio covers it. Its
+ * hover and focus treatment adds light around the object before it is selected.
+ */
+
+.ps-pill {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.ps-pill input {
+  z-index: 1;
+}
+
+.ps-pill:hover .ps-capsule, .ps-pill:has(input:focus-visible) .ps-capsule {
+  filter: brightness(118%) drop-shadow(0 0 16px #bce38b30);
+}
+
+.ps-admin-hint {
+  color: var(--ps-muted);
+  font: 500 12px/150% var(--font-mono);
+  letter-spacing: 0;
+}
+
+/*
+ * On narrower screens I reduced the pharmaceutical padding and adjusted the wordmark and
+ * dot spacing. The short-screen rules below also tighten the vertical gaps so the object
+ * and controls can fit.
+ */
+
+@media (max-width: 600px) {
+  .ps {
+    padding: 24px 20px 44px;
+  }
+
+  .ps-inscription h1 {
+    font-size: clamp(56px, 19vw, 96px);
+  }
+
+  .ps-dots {
+    margin: 20px 0 28px;
+  }
+
+  .ps-claim {
+    letter-spacing: 1px;
+  }
+}
+
+@media (max-height: 452px) {
+  .ps {
+    padding: 12px 20px 24px;
+  }
+
+  .ps-inscription h1 {
+    font-size: clamp(40px, 9vh, 88px);
+  }
+
+  .ps-dots {
+    margin: 0;
+  }
+
+  .ps-science {
+    gap: 12px;
+  }
+
+  .ps-treatment {
+    gap: 8px;
+  }
+
+  .ps-treatment :is(.insufficient-exposure, .sufficiently-dependent) {
+    grid-template-rows: minmax(0, 1fr) auto 48px;
+  }
+}
+
+/*
+ * I matched each dot destination to its territory colour. Keeping the colour in --signal
+ * lets the same circle and hover rules work for all five links.
+ */
+
+.ps-dot[href="#advertising"] {
+  --signal: #d9ff00;
+}
+
+.ps-dot[href="#validation"] {
+  --signal: #ff003c;
+}
+
+.ps-dot[href="#notifications"] {
+  --signal: #85d7ad;
+}
+
+.ps-dot[href="#abyss"] {
+  --signal: #e4e1d8;
+}
+
+.ps-dot[href="#data"] {
+  --signal: #82acc8;
+}
+
+/*
+ * 7. I positioned the available capsule relative to the treatment scene. Checking dose
+ * starts the wording fade and the capsule animations together. The capsule holds its
+ * starting position for the first second before falling and fading.
+ */
+
+.ps-treatment .ps-admin-object > label {
+  position: absolute;
+  left: 50%;
+  top: 45%;
+  transform: translate(-50%, -50%);
+}
+
+body:has(#dose:checked) .ps-treatment {
+  background-color: #0c100e;
+  transition: background-color 700ms ease 2800ms;
+}
+
+body:has(#dose:checked) .ps-treatment :is(.ps-stamp, .ps-decision, .ps-admin-hint) {
+  animation: ps-release 1000ms ease both;
+  pointer-events: none;
+}
+
+body:has(#dose:checked) .ps-pill {
+  animation: ps-ingestion 5000ms linear both, ps-ingestion-fade 5000ms linear both;
+  pointer-events: none;
+}
+
+body:has(#dose:checked) .ps-pill .ps-capsule {
+  filter: none;
+}
+
+/*
+ * I used a simple opacity change to release the prescription wording. The capsule movement
+ * and opacity use separate animations so its disappearance can be timed independently of
+ * its fall.
+ */
+
+@keyframes ps-release {
+  from {
+    opacity: 100%;
+  }
+
+  to {
+    opacity: 0%;
+  }
+}
+
+/*
+ * I held the capsule briefly, then moved it down by 52 dynamic viewport height units while
+ * rotating it. The separate fade reaches zero at 56 percent of five seconds, which is 2.8
+ * seconds.
+ */
+
+@keyframes ps-ingestion {
+  0%, 20% {
+    transform: translate(-50%, -50%) rotate(0);
+    animation-timing-function: ease-in;
+  }
+
+  70%, 100% {
+    transform: translate(-50%, calc(-50% + 52dvh)) rotate(52deg);
+  }
+}
+
+@keyframes ps-ingestion-fade {
+  0%, 20% {
+    opacity: 100%;
+  }
+
+  38% {
+    opacity: 72%;
+  }
+
+  56%, 100% {
+    opacity: 0%;
+  }
+}
+
+/*
+ * For reduced motion I leave the neuron photograph still and hide the administered capsule
+ * and wording without their movement. The global ending rules handle the final state.
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  #science:target .ps-field img, #science:target .ps-field::after {
+    animation: none;
+  }
+
+  body:has(#dose:checked) .ps-pill,
+  body:has(#dose:checked) .ps-treatment :is(.ps-stamp, .ps-decision, .ps-admin-hint) {
+    animation: none;
+    visibility: hidden;
+  }
+}
+
+/*
+ * I reused one stage rule for advertising rejection and validation counts. It shows the
+ * first child when unchecked, or an unchecked stage immediately after a checked stage. The
+ * unnamed radios retain earlier selections while navigating between scenes; the selector
+ * uses sibling order rather than tracking which radio was selected most recently.
+ */
+
+:is(.ad-reject, .v-level):first-child:not(:has(input:checked)),
+:is(.ad-reject, .v-level):has(input:checked) + :is(.ad-reject, .v-level):not(:has(input:checked)) {
+  display: flex;
+}

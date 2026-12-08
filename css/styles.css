@@ -1,0 +1,288 @@
+/*
+ * 1. I imported the shared rules first, followed by each territory. Keeping this order
+ * lets the later scene rules refine the common layout without copying it into every file.
+ */
+
+@import "core.css";
+@import "territories/advertising.css";
+@import "territories/validation.css";
+@import "territories/notifications.css";
+@import "territories/abyss.css";
+@import "territories/data.css";
+
+/*
+ * 2. I fixed the navigation to the bottom corner and gave it its own layer. Its
+ * background, border and shadow keep the links readable over the different territories.
+ */
+
+.hud {
+  font: 12px/145% var(--font-mono);
+  letter-spacing: 1px;
+  position: fixed;
+  z-index: 3;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #101411;
+  color: #e5ebdf;
+  padding: 8px 12px;
+  border: 1px solid #78836f;
+  box-shadow: 0 4px 16px #0005;
+}
+
+.hud a {
+  white-space: nowrap;
+}
+
+/*
+ * I allowed the missing-exposure links to wrap. The selectors below remove each dot once
+ * that territory's exposure condition is satisfied: either accepted radio for advertising,
+ * validation and notifications, or the single radio for the abyss and data.
+ */
+
+.missing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.missing a {
+  color: var(--acid);
+}
+
+/*
+ * I used :has() to read checked radios anywhere in the body. Advertising, validation and
+ * notifications each have two accepted routes; the abyss and data use one exposure control
+ * each.
+ */
+
+body:has(#ex-advertising:checked, #ad-primary:checked) .missing-advertising,
+body:has(#ex-validation:checked, #v-primary:checked) .missing-validation,
+body:has(#ex-notifications:checked, #n-primary:checked) .missing-notifications,
+body:has(#ex-abyss:checked) .missing-abyss,
+body:has(#ex-data:checked) .missing-data {
+  display: none;
+}
+
+/*
+ * I chained the five territory checks here so they must all be satisfied. Only then do I
+ * hide the unavailable prescription and display the selectable capsule.
+ */
+
+body:has(#ex-advertising:checked, #ad-primary:checked):has(#ex-validation:checked, #v-primary:checked):has(#ex-notifications:checked, #n-primary:checked):has(#ex-abyss:checked):has(#ex-data:checked) {
+  .insufficient-exposure {
+    display: none;
+  }
+
+  .sufficiently-dependent {
+    display: grid;
+  }
+}
+
+/*
+ * 3. I put the final message on a fixed black overlay above the artwork. It starts with
+ * display: none. In normal motion, selecting the dose displays it, with animation fill
+ * keeping the overlay
+ * transparent until 37.5 seconds and the paragraph transparent until 39.5 seconds.
+ */
+
+.dependency-resolved {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: none;
+  place-items: center;
+  background: #000;
+  color: #d5d5d5;
+  padding: 32px;
+  text-align: center;
+}
+
+.dependency-resolved p {
+  max-width: 26ch;
+  font: 400 clamp(20px, 3vw, 32px)/135% var(--font-serif);
+  letter-spacing: -1px;
+  text-wrap: balance;
+  opacity: 0%;
+}
+
+/*
+ * Once the dose is selected, I disable pointer interaction and make the viewport inert in
+ * supporting browsers. The background darkens after 33.5 seconds, and the navigation
+ * disappears.
+ */
+
+body:has(#dose:checked) .viewport {
+  interactivity: inert;
+  pointer-events: none;
+  animation: darken 4000ms 33500ms ease-in-out both;
+}
+
+body:has(#dose:checked) .hud {
+  display: none;
+}
+
+/*
+ * I calculated a scale that fits the complete map inside 94 percent of the viewport. After
+ * the initial 3.5 seconds, the map pulls back for 13 seconds. Its final fade starts at
+ * 33.5 seconds.
+ */
+
+body:has(#dose:checked) .map-of-dependence {
+  --fit: min(calc(94vw / var(--world-w)), calc(94dvh / var(--world-h)));
+  position: fixed;
+  top: 0;
+  left: 0;
+  transition: none;
+  transform-origin: top left;
+  pointer-events: none;
+  background: none;
+  animation: pull-back 13000ms 3500ms ease-in-out both, erase 4000ms 33500ms ease-in-out both;
+}
+
+/*
+ * I expanded each station to its full tile height for the aerial view and clipped its
+ * content. Clipping the two local scroll areas also removes their visible scroll offset
+ * without replacing the artwork or its checked states.
+ */
+
+body:has(#dose:checked) .exposure-site {
+  height: var(--h);
+  overflow: clip;
+  interactivity: inert;
+}
+
+body:has(#dose:checked) :is(#abyss, #data-vault) {
+  overflow: clip;
+}
+
+body:has(#dose:checked) :is(.ab-scroll, .dv-scroll) {
+  overflow: clip;
+  scroll-behavior: auto;
+}
+
+/*
+ * Each territory supplies its own --erase delay for a three-second fade. I reveal the
+ * black overlay at 37.5 seconds, then fade in its paragraph from 39.5 to 43.5 seconds.
+ */
+
+body:has(#dose:checked) .territory {
+  animation: erase 3000ms var(--erase) ease-in-out both;
+}
+
+body:has(#dose:checked) .dependency-resolved {
+  display: grid;
+  animation: appear 0ms 37500ms both;
+}
+
+body:has(#dose:checked) .dependency-resolved p {
+  animation: appear 4000ms 39500ms ease-in-out both;
+}
+
+/*
+ * I started the pull-back at the treatment coordinates, column three and row seven. The
+ * endpoint centres the scaled map using its calculated world width and height.
+ */
+
+@keyframes pull-back {
+  from {
+    transform: translate(calc(-3 * var(--step-x)),calc(-7 * var(--step-y))) scale(100%);
+  }
+
+  to {
+    transform: translate(calc((100vw - var(--world-w) * var(--fit)) / 2),calc((100dvh - var(--world-h) * var(--fit)) / 2)) scale(var(--fit));
+  }
+}
+
+/*
+ * I used opacity and visibility together for erasure. The remaining keyframes reveal the
+ * overlay and words, and change the viewport background to black.
+ */
+
+@keyframes erase {
+  to {
+    opacity: 0%;
+    visibility: hidden;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0%;
+  }
+
+  to {
+    opacity: 100%;
+  }
+}
+
+@keyframes darken {
+  from {
+    background-color: #0c100e;
+  }
+
+  to {
+    background-color: #000;
+  }
+}
+
+/*
+ * On smaller screens I reduced the scene padding and stretched the navigation between the
+ * bottom corners. This gives the two links a clear place within the narrower viewport.
+ */
+
+@media (max-width: 700px) {
+  .scene {
+    padding: 24px 20px 76px;
+  }
+
+  .hud {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    justify-content: space-between;
+    gap: 8px;
+  }
+}
+
+/*
+ * For reduced motion I set animation durations and delays to zero, limit animations to
+ * one iteration, and remove transitions. Ending animations with forwards or both fill reach
+ * their final state immediately; territory-specific rules also stop decorative motion.
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+}
+
+/*
+ * I sized the pharmaceutical scenes to min(var(--h), 100dvh), matching the visible
+ * viewport under normal conditions. The base bottom padding accounts for the safe-area
+ * inset; narrow and short screens use fixed 60px and 44px overrides, respectively.
+ */
+
+.scene.ps {
+  height: min(var(--h), 100dvh);
+  padding-bottom: max(48px, calc(env(safe-area-inset-bottom) + 40px));
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+}
+
+@media (max-width: 700px) {
+  .scene.ps {
+    padding-bottom: 60px;
+  }
+}
+
+@media (max-height: 452px) {
+  .scene.ps {
+    padding-bottom: 44px;
+  }
+}
